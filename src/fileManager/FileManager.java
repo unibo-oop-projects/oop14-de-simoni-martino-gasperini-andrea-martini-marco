@@ -1,4 +1,4 @@
-package controller;
+package fileManager;
 
 import java.io.File;
 import java.io.FileReader;
@@ -24,7 +24,11 @@ public abstract class FileManager {
 		
 		}
 	
-	
+	/**
+	 * Trasforma un file di testo in array di stringhe.
+	 * 
+	 * @return
+	 */
 	protected String[] fileToStringArray(){
 		
 		FileReader fr= null;

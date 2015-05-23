@@ -5,6 +5,8 @@ package esseri;
  * 
  * @author Martino De Simoni
  *
+ * La classe facilita di molto la programmazione.
+ *
  */
 
 

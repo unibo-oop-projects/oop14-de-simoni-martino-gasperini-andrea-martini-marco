@@ -8,8 +8,8 @@ package esseri;
 
 public class NessunAzione extends Azione {
 	
-	public static NessunAzione nessunAzione = new NessunAzione(); //pattern Singleton
-	public static NessunAzione niente = nessunAzione; //alias
+	public static final Azione nessunAzione = new NessunAzione(); //pattern Singleton
+	public static final Azione niente = nessunAzione; //alias
 	
 	private NessunAzione(){
 		

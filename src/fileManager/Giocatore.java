@@ -1,13 +1,24 @@
-package controller;
+package fileManager;
 
 import java.util.HashSet;
 
+import controller.Utility;
+
+/**
+ * 
+ * 
+ * @author Martino De Simoni
+ *
+ * Classe per i dati di ogni utente.
+ *
+ */
+
 public class Giocatore {
 	
-	String nome;
-	int soldi=0;
-	String livello="1";
-	HashSet<String> pianteSbloccate = new HashSet<>();
+	public String nome;
+	public int soldi=0;
+	public String livello="1";
+	public HashSet<String> pianteSbloccate = new HashSet<>();
 	
 	public Giocatore(String Nome){
 		

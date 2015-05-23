@@ -1,42 +1,6 @@
 Inizio_dati_utente
-Nome: Marco
-Livello: 41
-Piante_sbloccate: Girasole Cammello fine_piante
-Soldi: 4950
-Fine_dati_utente
-Inizio_dati_utente
-Nome: Marco
-Livello: 41
-Piante_sbloccate: Girasole Cammello fine_piante
-Soldi: 4950
-Fine_dati_utente
-Inizio_dati_utente
-Nome: Marco
-Livello: 41
-Piante_sbloccate: Girasole Cammello fine_piante
-Soldi: 4950
-Fine_dati_utente
-Inizio_dati_utente
-Nome: Marco
-Livello: 41
-Piante_sbloccate: Girasole Cammello fine_piante
-Soldi: 4950
-Fine_dati_utente
-Inizio_dati_utente
-Nome: Marco
-Livello: 41
-Piante_sbloccate: Girasole Cammello fine_piante
-Soldi: 4950
-Fine_dati_utente
-Inizio_dati_utente
-Nome: Marco
-Livello: 41
-Piante_sbloccate: Girasole Cammello fine_piante
-Soldi: 4950
-Fine_dati_utente
-Inizio_dati_utente
-Nome: Marco
-Livello: 41
-Piante_sbloccate: Girasole Cammello fine_piante
-Soldi: 4950
+Nome: f_r
+Livello: 1
+Piante_sbloccate: fine_piante
+Soldi: 0
 Fine_dati_utente

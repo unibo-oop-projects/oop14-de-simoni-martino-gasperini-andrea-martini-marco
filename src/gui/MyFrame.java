@@ -13,6 +13,8 @@ import gui.Utility;
 /**
  * @author Martino De Simoni
  *
+ * Astratta della classe frame da utilizzare.
+ *
  */
 
 public abstract class MyFrame extends JFrame {
@@ -23,8 +25,7 @@ public abstract class MyFrame extends JFrame {
 	private static final long serialVersionUID = 1L;
 	protected JPanel inUso = new JPanel(); //non serve, ma non è null..
 
-	
-	
+
 	/**
 	 * @param title
 	 *            the window title
@@ -38,32 +39,29 @@ public abstract class MyFrame extends JFrame {
 		this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); 
 		
 		
-		
-		
-		int div;
-		if(Utility.FULLSCREEN) div = 1;
-		else 		   div = 2;
+		setLocationByPlatform(true);
 		
 		final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 		final int sw = (int) screen.getWidth();
 		final int sh = (int) screen.getHeight();
-		setSize(sw / div, sh / div);
-
-		setLocationByPlatform(true);
+		setSize(sw / Utility.razioWhenNotFullScreen , sh / Utility.razioWhenNotFullScreen);
+			
+		if(Utility.FULLSCREEN) this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
+			
 		setIconImage( icon );
 		
 
 
 	}
 	
-	public void changeMainPanel(JPanel newPanel, boolean visible ){
+	public void setMainPanel(JPanel newPanel, boolean visible ){
 		
-		this.inUso.setVisible(false);
+		this.remove(inUso);
 		this.inUso = newPanel;
 		this.add(newPanel);
 		
 		setContentPane(newPanel);
-		getContentPane().setVisible(true);;
+		getContentPane().setVisible(visible);
 		
 		
 	}

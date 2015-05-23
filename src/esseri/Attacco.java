@@ -4,6 +4,8 @@ package esseri;
  * 
  * @author Martino De Simoni
  *
+ * Azione di attacco comunicata dagli enti al controller.
+ *
  */
 
 public class Attacco extends Azione {
