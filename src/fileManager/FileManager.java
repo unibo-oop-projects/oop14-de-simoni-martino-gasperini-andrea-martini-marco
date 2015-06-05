@@ -6,10 +6,11 @@ import java.io.IOException;
 
 
 /**
- * 
- * @author Martino De Simoni
+ * Gestore di dati su file.
  * 
  * La filosofia di questa classe è "un fileManager, un file"
+ *
+ * @author Martino De Simoni
  *
  */
 
@@ -25,9 +26,14 @@ public abstract class FileManager {
 		}
 	
 	/**
-	 * Trasforma un file di testo in array di stringhe.
+	 * Trasforma un file di testo in array di stringhe, contando lo spazio e l'a capo i blank fra parola e parola.
 	 * 
-	 * @return
+	 * Questo rende l'a capo uno spazio con diversa leggibilità. 
+	 * Non usare l'a capo per dare significato in fase di aggiunta/modifica, usare le parole.
+	 * 
+	 * Tecnicamente andrebbe un argomento con i blanks del file ma vabbè.
+	 * 
+	 * @return Contenuto del file di testo in formato String []
 	 */
 	protected String[] fileToStringArray(){
 		

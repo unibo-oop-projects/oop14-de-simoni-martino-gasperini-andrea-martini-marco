@@ -13,9 +13,10 @@ public class NessunAzione extends Azione {
 	
 	private NessunAzione(){
 		
-		this.animazione= 0; //Qui animazione Ë ancora un int.
+		this.animazione= 0; //Qui animazione ƒç ancora un int.
 		this.inCasoDiFallimento = nessunAzione;
 		this.altraAzione = nessunAzione;
 	}
 	
 }
+

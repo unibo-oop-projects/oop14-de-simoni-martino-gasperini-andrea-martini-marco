@@ -1,0 +1,17 @@
+data/gui/IPanel.java.i
+data/gui/MyFrame.java.i
+data/esseri/Utility.java.i
+data/esseri/IAzione.java.i
+data/gui/GUI_PVZ.java.i
+data/gui/Utility.java.i
+data/gui/MainFrame.java.i
+data/esseri/Posizione2D.java.i
+data/esseri/Attacco.java.i
+data/esseri/Movimento.java.i
+data/esseri/NomiEsseri.java.i
+data/esseri/Orario.java.i
+data/esseri/NessunAzione.java.i
+data/esseri/Azione.java.i
+data/esseri/Creazione.java.i
+data/gui/MultipleChoicePanel.java.i
+data/esseri/TipoTerreno.java.i

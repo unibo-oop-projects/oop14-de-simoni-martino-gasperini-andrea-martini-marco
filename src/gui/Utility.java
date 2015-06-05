@@ -1,5 +1,8 @@
 package gui;
 
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.file.Files;
@@ -13,10 +16,8 @@ import javax.imageio.ImageIO;
  */
 
 /**
- * 
- * @author Martino De Simoni
- *	
- *	La seguente è una classettona di costanti public final static e di metodi static vari che possono essere usate, anche solo
+ * 	
+ *	La presente è una classettona di costanti public final static e di metodi static vari che possono essere usate, anche solo
  *  idealmente, in DUE O PIU' classi.
  *  
  *  La classe è ottima per il debug, la stesura del codice e per la traduzione da lingua a lingua.
@@ -30,10 +31,12 @@ import javax.imageio.ImageIO;
  *  
  *  - Durante il mantenimento, nel caso in cui la stessa immagine abbia due funzioni diverso ( per esempio, usare il logo anche 
  *    come sfondo), utilizzando la stessa etichetta "logo", nel momento in cui si vorrà cambiare lo sfondo, si cambierà anche il 
- *    logo. Un po' come associare il contatore di un ciclo e quello dei thread utilizzati allo stesso int. Le variabili sono
- *    definite per semantica e non per valore.
+ *    logo. Un po' come associare il contatore di un ciclo e quello dei thread utilizzati allo stesso int: insensato. Le variabili
+ *    devono essere definite per semantica e non per valore.
  *
  *	In un ambiente di buona programmazione mi sento di raccomandare questa classe.
+ *  
+ *  @author Martino De Simoni
  *
  * */
 
@@ -42,13 +45,18 @@ public final class Utility {
 	private Utility(){};
 	
 	private static final String cartellaImmagini = System.getProperty("user.dir")+File.separatorChar+"img"+File.separatorChar; //infallibile
-
-	public static final boolean FULLSCREEN = false;
+																									       
+	public static final boolean FULLSCREEN = true;
 	public static final int razioWhenNotFullScreen = 2;
-	
+		//Scelta discutibile mettere le immagini qui, dato che verranno utilizzate dal controller. Nel progetto "Piante contro Zombie", è assolutamente meglio qui.
 	public static final BufferedImage logo = initImg("logo.jpg");
-	public static final BufferedImage sfondo = initImg("ultima_cena.jpg"); 
+	public static final BufferedImage sfondo = initImg("sfondo.jpg"); 
 	public static final BufferedImage sfondoInCaricamento = initImg("loading.jpg"); 
+	public static final BufferedImage pala = initImg("pala.jpg"); 
+	public static final BufferedImage sole = initImg("sun.jpg"); 
+	public static final BufferedImage erba = initImg("grass.jpg"); 
+
+	
 	//Stringhe per i bottoni
 	public static final String addUser = "Nuovo";
 	public static final String removeUser = "Rimuovi";
@@ -59,6 +67,8 @@ public final class Utility {
 	public static final String exit = "Esci";
 	public static final String saveAndExit = "Salva ed esci";
 	
+	public static final String choose = "Scegli le tue piante!";
+	public static final String play = "Gioca!";
 	public static final String playCampaign = "Campagna";
 	public static final String options = "Opzioni";
 	public static final String backToUserChoice = "Torna alla scelta utente";
@@ -68,8 +78,14 @@ public final class Utility {
 	public final static String messageForExit= "Sicuro di voler uscire (i dati non salvati andranno persi) ?";
 	public final static String userAlreadyExistError= "Errore: nome utente già selezionato";
 	
-	
-	
+	public static final String name = "Nome";
+	public static final String money = "Soldi";
+
+/**
+ * 
+ * @param fileName Percorso del file da cui prendere l'immagine.
+ * @return L'immagine.
+ */
 private static BufferedImage initImg(String fileName){
 	
 	BufferedImage img = null;
@@ -81,5 +97,53 @@ private static BufferedImage initImg(String fileName){
 	
 	return img;
 	}
+
+/*
+ * Metodo preso da http://stackoverflow.com/questions/15558202/how-to-resize-image-in-java
+ */
+/**
+ * 
+ * @param img L'immagine di cui si vuole fare il resize
+ * @param newW La nuova larghezza
+ * @param newH La nuova altezza
+ * @return L'immagine ridimensionata
+ * @author http://stackoverflow.com/questions/15558202/how-to-resize-image-in-java
+ */
+	public static BufferedImage resizeImg(BufferedImage img, int newW, int newH){
+	
+		int w = img.getWidth();
+		int h = img.getHeight();
+		BufferedImage dimg = new BufferedImage(newW, newH, img.getType());
+		Graphics2D g = dimg.createGraphics();
+		g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+        RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+		g.drawImage(img, 0, 0, newW, newH, 0, 0, w, h, null);
+		g.dispose();
+		return dimg;      
+		}
+
+	/**
+	 * Prende in input due immagini e le unisce in un'unica immagine
+	 * 
+	 * @author http://stackoverflow.com/questions/2318020/merging-two-images
+	 * @param image L'immagine a cui verrà sovrapposta la seconda.
+	 * @param overlay L'immagine che sarà sovrapposta alla prima.
+	 * @return La combinazione delle due immagini.
+	 */
+	
+	public static BufferedImage mergeImage(BufferedImage image, BufferedImage overlay){
+		// create the new image, canvas size is the max. of both image sizes
+		int w = Math.max(image.getWidth(), overlay.getWidth());
+		int h = Math.max(image.getHeight(), overlay.getHeight());
+		BufferedImage combined = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+
+		// paint both images, preserving the alpha channels
+		Graphics g = combined.getGraphics();
+		g.drawImage(image, 0, 0, null);
+		g.drawImage(overlay, 0, 0, null);
+		
+		return combined;
+		
+		}
 
 }

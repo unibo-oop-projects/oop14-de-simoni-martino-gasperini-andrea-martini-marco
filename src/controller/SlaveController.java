@@ -2,10 +2,9 @@ package controller;
 
 /**
  * 
- * @author Martino De Simoni
- * 
  * Astratta degli slaveController. Ogni slave deve tenere traccia del suo master per comunicare con lui.
- * 
+ *
+ * @author Martino De Simoni
  */
 
 public abstract class SlaveController implements ISlaveController{

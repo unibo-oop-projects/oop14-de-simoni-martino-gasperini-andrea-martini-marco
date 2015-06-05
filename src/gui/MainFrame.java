@@ -12,10 +12,10 @@ import javax.swing.JPanel;
 
 /**
  * 
- * @author Martino De Simoni
  * 
  * Classe istanziabile del frame da utilizzare, preferibilmente non più d'uno per istanza del programma.
- *
+ * 
+ * @author Martino De Simoni
  */
 
 @SuppressWarnings("unused")
