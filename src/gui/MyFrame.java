@@ -11,9 +11,10 @@ import javax.swing.JPanel;
 import gui.Utility;
 
 /**
- * @author Martino De Simoni
  *
  * Astratta della classe frame da utilizzare.
+ *
+ * @author Martino De Simoni
  *
  */
 

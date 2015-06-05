@@ -3,10 +3,8 @@ package controller;
 import java.io.File;
 
 /**
- * 
- * @author Martino De Simoni
- *	
- *	La seguente è una classettona di costanti public final static e di metodi static vari che possono essere usate, anche solo
+ * 	
+ *	La presente è una classettona di costanti public final static e di metodi static vari che possono essere usate, anche solo
  *  idealmente, in DUE O PIU' classi.
  *  
  *  La classe è ottima per il debug, la stesura del codice e per la traduzione da lingua a lingua.
@@ -20,10 +18,12 @@ import java.io.File;
  *  
  *  - Durante il mantenimento, nel caso in cui la stessa immagine abbia due funzioni diverso ( per esempio, usare il logo anche 
  *    come sfondo), utilizzando la stessa etichetta "logo", nel momento in cui si vorrà cambiare lo sfondo, si cambierà anche il 
- *    logo. Un po' come associare il contatore di un ciclo e quello dei thread utilizzati allo stesso int. Le variabili sono
- *    definite per semantica e non per valore.
+ *    logo. Un po' come associare il contatore di un ciclo e quello dei thread utilizzati allo stesso int: insensato. Le variabili
+ *    devono essere definite per semantica e non per valore.
  *
  *	In un ambiente di buona programmazione mi sento di raccomandare questa classe.
+ *  
+ *  @author Martino De Simoni
  *
  * */
 
@@ -32,28 +32,27 @@ public final class Utility {
 		private Utility(){};
 		
 		public final static String fileDatiUtenti = System.getProperty("user.dir")+File.separatorChar+"utenti.txt";
-		
+		public final static String fileLivelli = System.getProperty("user.dir")+File.separatorChar+"livelli.txt";
 		
 	/**
 	 * 
 	 * Un metodo lentissimo da usare con cura.
 	 * 
-	 * @param s
-	 * @return
+	 * @param s Un array di String
+	 * @return Lo stesso array di String sottoforma di unica stringa
 	 */
 		public final static String stringArrayToString(String[] s){
 				
 				String daRitornare = new String("");
 				for(String t: s) { 
-					String nuovo = new String(daRitornare.concat(t+" "));
-					daRitornare= nuovo;
+					daRitornare = new String(daRitornare.concat(t+" "));
 				}
 				
 				return daRitornare;
 			
 			}
 		/*
-		 * Lo preferisco qui, il nome deve essere visualizzato allo stesso modo in tutta la GUI.
+		 * tokenToName lo preferisco qui, il nome deve essere visualizzato allo stesso modo in tutta la GUI.
 		 */
 		
 		/**

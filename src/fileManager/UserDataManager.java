@@ -6,13 +6,14 @@ import java.io.IOException;
 import java.util.HashSet;
 
 /**
+ * FileManager per gestire i file degli utenti.
  * 
- * @author Martino De Simoni
- * 
- * La filosofia di questa classe è "un fileManager, un file".
- * 
+ *  @author Martino De Simoni
+ */
+
+/*_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
  *_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
- *_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+ * 
  * In BNF, la grammatica dei file è definita come segue:
  * 
  * Sia a^n il token a scritto n volte (a^2=aa, a^3=aaa..).
@@ -20,27 +21,30 @@ import java.util.HashSet;
  * 
  * Sia T il token iniziale.
  * 
- * Siano stringhe da input-file e terminali nome, livello, soldi e la sequenza di parole pianta() di taglia n indicizzato da 0;
+ * Siano token terminali le stringhe all'interno dei doppi apici ("),
+ * nome, livello, soldi e la sequenza di parole pianta() di taglia n indicizzato da 0;
  * 
  * Siano " " e "\n" i caratteri di blank.
+ * Sia nihil la stringa vuota.
  * 
  * T:=altriG;
  * 
  * altriG:= nihil | Giocatore altriG;
  * 
- * i:="Inizio_dati_utente\n";
- * f:="Fine_dati_utente\n";
  * 
- * Giocatore:=i nome altriCampi f;  
+ * Giocatore:="Inizio_dati_utente\n" nome altriCampi "Fine_dati_utente\n";  
  * 
  * nome:= "Nome: " nome "\n";
  * 
- * altriCampi := campi altriCampi | nihil; //per semplicità, con "campi" ci si riferisce a quelli diversi dal nome, che è tassativo.
+ * altriCampi := campo altriCampi | nihil; //per semplicità, con "campo" ci si riferisce a quelli diversi dal nome, il quale è tassativo. Facoltativi gli altri
  * 
- * campi := "Livello: " livello "\n" altriCampi | "Soldi: " soldi "\n" altriCampi | "Piante sbloccate: " a^n piante "fine_piante\n" altriCampi;
+ * campo := "Livello: " livello "\n" altriCampi | "Soldi: " soldi "\n" altriCampi |
+ * 			| "Piante sbloccate: " a^n piante "fine_piante\n" altriCampi;
  * 
- * a^k piante :=  pianta(n-k) " " a^(k-1) piante ; //quando k=n viene "sputato fuori" pianta(n-n)=pianta(0), e a seguire gli n-1 elementi rimanenti.
- * pianta(n-1) piante := pianta(n-1); 
+ * a^k piante :=  pianta(n-k) " " a^(k-1) piante ; //se k=n viene "sputato fuori" a membro destro pianta(n-n)=pianta(0), 
+ * 												   //seguono gli n-1 elementi rimanenti.
+ * 
+ * pianta(n-1) piante := pianta(n-1); //pianta(n-1) è l'ultimo elemento del vettore, che cancella il token piante
  *_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
  *_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
  * 
@@ -50,30 +54,34 @@ import java.util.HashSet;
  *
  * Si apprezzi come l'ordine degli elementi non sia importante.
  * 
+ * Sono considerate legali sequenze bislacche con campi ripetuti o senza campi. In effetti, nel caso di aggiunte successive,
+ * i vecchi dati utenti mancheranno di campi. Le sequenze con campi ripetuti sono da togliere ma non so come renderlo in BNF.
+ * 
  * Si prega di aggiornare la BNF ogniqualvolta necessario.
  * 
- */
-
-/*
+ *
  * Manca un campo per la versione del programma. Inoltre, se da una versione all'altra venisse aumentato il numero di campi,
  * i dati utente di una vecchia versione mancherebbero di qualche campo. Manca un metodo per colmare questo "vuoto". 
- * Suggerisco una serie di costruttori.
+ * Consiglio un costruttore per la classe Giocatore; poi quello che deve essere aggiornato viene letto da file.
  * 
  * Sconsiglio fortemente di dare importanza all'ordine dei campi, sia per inutilità, sia per il bisogno di interpretare una 
  * grammatica di Chomsky contestuale, sia per indebolimento del codice. 
  */
 
+//TODO nella classe non vengono lanciate eccezioni
+
 public class UserDataManager extends FileManager{
 	
-	private final String inizioUtente = "Inizio_dati_utente"; //inizioUtente e fineUtente sono buoni per passare da un utente all'altro, in caso nel futuro ci sia bisogno
-	private final String fineUtente = "Fine_dati_utente";     
-	private final String nomeUtente = "Nome:"; 
-	private final String livelloUtente = "Livello:"; 
-	private final String pianteUtente = "Piante_sbloccate:"; 
-	private final String finePiante = "fine_piante";
-	private final String soldiUtente = "Soldi:"; 
+	private final static String inizioUtente = "Inizio_dati_utente"; //inizioUtente e fineUtente sono buoni per passare da un utente all'altro, in caso nel futuro ci sia bisogno
+	private final static String fineUtente = "Fine_dati_utente";     
+	private final static String nomeUtente = "Nome:"; 
+	private final static String livelloUtente = "Livello:"; 
+	private final static String pianteUtente = "Piante_sbloccate:"; 
+	private final static String finePiante = "fine_piante";
+	private final static String soldiUtente = "Soldi:"; 
+	//Blank da restituire da getter. Qui si possono anche non usare
 	public static char blank1 = ' ';
-	public static char blank2 = '\n';
+	public static char blank2 = '\n'; 
 	
 	public UserDataManager(final String filePath){
 			
@@ -81,7 +89,12 @@ public class UserDataManager extends FileManager{
 		
 		}
 	
-	public void scriviDatiGiocatore (final Giocatore g){
+	/**
+	 * Appende i dati del giocatore su file.
+	 * @param g I dati del giocatore da salvare.
+	 */
+	
+	public void appendiDatiGiocatore (final Giocatore g){
 				
 		FileWriter fw = null;
 		try {
@@ -115,7 +128,14 @@ public class UserDataManager extends FileManager{
 		
 		
 		}
-	
+	/*
+	 * Metodo molto più delicato di Writer: tenere conto ad ogni modifica.
+	 * Era meglio un'hashmap, ma ormai ho fatto.
+	 */
+	/**
+	 * Legge i dati dei vari giocatori sui file
+	 * @return I dati di tutti i giocatori su file.
+	 */
 	public HashSet<Giocatore> leggiDatiGiocatori (){
 
 		String[] dati = fileToStringArray();
@@ -129,7 +149,6 @@ public class UserDataManager extends FileManager{
 
 	    	  while(!dati[contatore].matches(fineUtente)){ //Lettura di un singolo utente
 	    		  
-	    		 // if(dati[contatore]==nomeUtente) { g.nome=dati[contatore+1]; System.out.println(dati[contatore+1]);contatore++; break; }
 	    		  switch(dati[contatore]){
 	    		  	case nomeUtente:
 	    		  		g.nome=dati[contatore+1]; contatore++;  break;
@@ -151,9 +170,9 @@ public class UserDataManager extends FileManager{
 	    		  		 
 	    		  		
 	    		  	case inizioUtente:
-	    		  		contatore++;break; //Non mi viene in mente nessun utilizzo, fineUtente basta e avanza, addirittura si potrebbe lasciare semplicemente il nome come parola di blank fra un utente e l'altro
+	    		  		contatore++;break; //Non mi viene in mente nessun utilizzo, fineUtente basta e avanza, addirittura si potrebbe lasciare semplicemente il nome come parola di blank fra un utente e l'altro. Comunque, ho visto questo genere di grammatiche spesso e seguo la regola.
 	    		  
-	    		  	default: {  contatore++; break;}
+	    		  	default: {  contatore++; break;} //Per le parole "imprevedibili" (Luca, 50, Girasole..)
 	    		  }
 	    		
 	    	  }
@@ -169,12 +188,12 @@ public class UserDataManager extends FileManager{
 
 	/**
 	 * 
-	 *@author Martino 
 	 * 
 	 * La complessità del seguente metodo cresce all'aumentare degli utenti e della conseguente lunghezza del file associato. Gli utenti sono, secondo una mia personale esperienza, mai maggiori di 10 su pc personale.
 	 * 
+	 * @author Martino De Simoni
 	 * @param cancellando Nome del giocatore da rimuovere dal file
-	 * @return Booleano: true se l'operazione è andata a buon fine, false altrimenti.
+	 * @return true se l'operazione è andata a buon fine, false altrimenti.
 	 * 
 	 */
 	
@@ -194,7 +213,7 @@ public class UserDataManager extends FileManager{
 				
 				for (Giocatore g: giocatori){
 					
-					if(!g.nome.equals(cancellando) ) scriviDatiGiocatore(g);
+					if(!g.nome.equals(cancellando) ) appendiDatiGiocatore(g);
 					
 					}
 			
@@ -212,18 +231,27 @@ public class UserDataManager extends FileManager{
 			
 		}
 	
+		/**
+		 * Salva i dati del giocatore, sovrascrivendo se deve.
+		 * @param g Dati del giocatore da salvare.
+		 */
 	
 	public void salvaGiocatore( final Giocatore g ) {
 		
 		this.cancellaDatiGiocatore( g.nome );
-		this.scriviDatiGiocatore( g );
+		this.appendiDatiGiocatore( g );
 		
 	}
 	
 	/*
-	 * Chiamando "nome" "key", e "g" "value", si capisce che sarebbe stato meglio usare le HashMap. Ad ogni modo il lavoro è 
+	 * Chiamando "nome" "key", e "daRitornare" "value", si capisce che sarebbe stato meglio usare le HashMap. Ad ogni modo il lavoro è 
 	 * finito e quasi del tutto nascosto al programmatore.
 	 *
+	 */
+	/**
+	 * Ritorna un giocatore da file dato il nome
+	 * @param _nome Nome del giocatore
+	 * @return Giocatore ricercato
 	 */
 	public Giocatore cercaGiocatoreInFile( final String _nome){
 
@@ -251,10 +279,20 @@ public class UserDataManager extends FileManager{
 	 * @param s Il nome come inserito da utente.
 	 * @return  Il nome come deve essere inserito su file. L'underscore ( _ ) inserito da utente diventa uno spazio.
 	 */
-	public String nameToToken( String s){
+	private String nameToToken( String s){
 		
 		if(s==null) return null; //tecnicamente non viene mai passato null a questo metodo..
 		return s.replace("\n", "_").replace(" ", "_");
+		
+	}
+	
+	public char[] getBlanks(){
+		
+		char[] blanks = new char[2];
+		blanks[1] = blank1;
+		blanks[2] = blank2;
+		
+		return blanks;
 		
 	}
 	

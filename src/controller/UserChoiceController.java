@@ -9,13 +9,14 @@ import java.util.HashSet;
 
 /**
  * 
- * @author Martino De Simoni
  * 
- * Controller del pannello di scelta utente.
+ * Controller del pannello di scelta utente. 
  * 
- * La classe implementa il pattern mvc e compone la view.
- * La presente è una classe totalmente "stupida", che definisce la sola grafica relegando al controller quasi qualsiasi azione 
- * di logica.
+ *  @author Martino De Simoni
+ */
+
+/*
+ * La classe implementa il pattern mvc e compone il controller.
  *
  * La classe è difficilmente riutilizzabile. Sarebbe più semplice ricominciare da capo e prendere a modello gli altri controller.
  *
@@ -26,8 +27,8 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 	private final UserDataManager dataManager;
 	//Stringhe di notifica del controller
 	private final String slaveTermination;
-	private final String remove = "remove";
-	private final String addByDialog = "addByDialog";
+	private final String remove = "remove"; //Uso interno, il Master non c'entra
+	private final String addByDialog = "addByDialog"; //Uso interno, il Master non c'entra
 	
 	public UserChoiceController( final UserDataManager _dataManager , final MyFrame frame, final String terminationString, 
 																							final MasterPanelController master){
@@ -46,7 +47,7 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 			}
 		//Fine stralcio
 		
-		controlledPanel = new UserChoicePanel( this.set, this,slaveTermination,remove,addByDialog, frame.getSize() ); //Il pannello deve stare qui, altrimenti: o l'oggetto di questa classe viene mandato come thread, o viene chiesto l'inserimento da JDialog di un nome utente prima che il pannello faccia parte del frame associato.
+		controlledPanel = new UserChoicePanel( gui.Utility.sfondo, this.set, this,slaveTermination,remove,addByDialog, frame.getSize() ); //Il pannello deve stare qui, altrimenti: o l'oggetto di questa classe viene mandato come thread, o viene chiesto l'inserimento da JDialog di un nome utente prima che il pannello faccia parte del frame associato.
 		
 	}
 
@@ -81,13 +82,13 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 	public void insert(final String playerName) {
 
 		super.insert( Utility.tokenToName( playerName ) );
-		dataManager.scriviDatiGiocatore( new Giocatore ( playerName ) );
+		dataManager.appendiDatiGiocatore( new Giocatore ( playerName ) );
 
 	}
 	
 
 	@Override
-	public void slaveHasTerminated(final Object obj) {
+	public void slaveHasTerminated() {
 			
 		this.controlledPanel.setVisible(false);// questo pannello resta in memoria
 			
@@ -103,10 +104,8 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 	/**
 	 * Notifica al controller quale azione intraprendere sull'oggetto controllato.
 	 * 
-	 * Primo argomento: ID del pulsante passato dal controller al pannello
-	 * Secondo argomento: argomento utile all'esecuzione. Poco o mai utilizzato.
-	 * 
-	 * Gli oggetti della view usano preferibilmente notifyController(String msg);
+	 * @param msg 
+	 * 				ID del pulsante passato dal controller al pannello	 * 
 	 * 
 	 */
 	
@@ -114,18 +113,21 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 	public void notifyController(final String msg) {
 		
 		if (msg==this.addByDialog) {
-			
+			//Per migliorare a facilità di scrittura su file, non sempre viene stampato quello che viene inserito. 
+			//Per esempio: Mario_rossi viene salvato come Mario rossi. L'input viene ripulito dei suoi aspetti da token e reso un
+			//nome come si è preferito stampare durante la progettazione.
+		    //TODO Andrebbe un'interfaccia a parte con il metodo inputByDialog, o comunque un metodo di input, per la riutilizzabilità.
 			String newPlayer = Utility.tokenToName( ( (UserChoicePanel) controlledPanel) .inputByDialog(gui.Utility.title,
 																								gui.Utility.addUserQuestion) );
 			
-			if(newPlayer!=null){ 
-				if (this.controlledPanel.getChoices().contains(newPlayer)) {
-					this.controlledPanel.messageByDialog( gui.Utility.userAlreadyExistError );
+			if(newPlayer!=null){ //Se è stato inserito qualcosa
+				if (this.controlledPanel.getChoices().contains(newPlayer)) { //e quel qualcosa è già stato inserito in precedenza
+					this.controlledPanel.messageByDialog( gui.Utility.userAlreadyExistError ); //manda un messaggio di errore
 					}
-				else insert ( newPlayer );
+				else insert ( newPlayer ); //Altrimenti inseriscilo.
 			}
 			
-			this.controlledPanel.update( controlledPanel.getGraphics() );
+			this.controlledPanel.update( controlledPanel.getGraphics() );//Aggiorna la GUI.
 
 		}
 			
@@ -138,9 +140,9 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 		
 		else if (msg==this.slaveTermination) {
 			
-			if( !this.controlledPanel.getList().isSelectionEmpty() ){ // se qualcosa è selezionato
-				this.slaveHasTerminated(null);
-				this.master.notifyMaster(slaveTermination, this.dataManager.cercaGiocatoreInFile( this.controlledPanel.getList().getSelectedValue() ));	
+			if( !controlledPanel.getList().isSelectionEmpty() ){ // se qualcosa è selezionato
+				//primo argomento: identificativo. Secondo argomento: giocatore selezionato.
+				master.notifyMaster( slaveTermination, dataManager.cercaGiocatoreInFile( controlledPanel.getList().getSelectedValue() ));	
 			}
 			
 		}

@@ -4,10 +4,10 @@ package controller;
 /**
  * 
  * 
- * @author Martino De Simoni
  *
  * Interfaccia per i Controller.  
  *
+ * @author Martino De Simoni
  *
  */
 
@@ -23,10 +23,11 @@ public interface IController extends Runnable {
 	
 	/**
 	 *  Metodo richiamato sul controller per notificargli l'espletazione della funzione dell'oggetto controllato.
-	 *  
 	 *  Può essere chiamato dall'oggetto controllato o dal controller stesso.
-	 *  
 	 *  Il significato degli argomenti deve essere fornito a priori nella javadoc.
+	 *  
+	 *  @param msg
+	 *  			messaggio utile all'esecuzione.
 	 *  
 	 */
 	

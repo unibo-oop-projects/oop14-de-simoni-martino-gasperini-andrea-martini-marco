@@ -19,7 +19,6 @@ import controller.InsertionPanelController;
 
 /**
  * 
- * @author Martino De Simoni 
  *
  * Da questo pannello si decide una stringa fra una lista di stringhe, con la possibilità di crearne, rimuoverne, o selezionarne
  * una a scelta.
@@ -32,6 +31,8 @@ import controller.InsertionPanelController;
  *
  * La classe è del tutto riutilizzabile, nonostante sia stata disegnata "ad hoc".
  * 
+ * @author Martino De Simoni 
+ * 
  */
 
 //In un contesto di sviluppo di più progetti, mi piacerebbe considererei l'eventualità di una classe astratta MultipleChoicePanel
@@ -42,7 +43,7 @@ public class UserChoicePanel extends JPanel{
 	//Nomi dei giocatori
 	private HashSet<String> choices; //funzionante ma da riconsiderare
 	//Gui
-	private final BufferedImage background = Utility.sfondo;
+	private final BufferedImage background;
 	private JList<String> list = null;
 	//Bottoni
 	private final JButton add = new JButton (Utility.addUser);
@@ -121,10 +122,11 @@ public class UserChoicePanel extends JPanel{
 			}
 
 	//Costruttore
-	public UserChoicePanel (final HashSet<String> _choices, final InsertionPanelController<String,UserChoicePanel> _controller, 
+	public UserChoicePanel (final BufferedImage _background, final HashSet<String> _choices, final InsertionPanelController<String,UserChoicePanel> _controller, 
 			final String _selectedMessage, final String _removeMessage, final String _addMessage, final Dimension maxSize){
 	
 		//Inizializzazione campi
+		background = _background;
 		controller = _controller;
 		setChoices(_choices);
 		//Inizializzazioni campi per notificare il controller
@@ -142,9 +144,12 @@ public class UserChoicePanel extends JPanel{
 		cliccabili.setPreferredSize( new Dimension ( (int) (this.getPreferredSize().width*secondPanelRatio ), 
 				 (int) (this.getPreferredSize().height*secondPanelRatio) ) );
 		
+		cliccabili.setOpaque(false);
 		
 		//Inizializzazione dei bottoni
 		JPanel buttonPanel = new JPanel(new FlowLayout() ); 
+		
+		buttonPanel.setOpaque(false);
 		
 		buttonPanel.add (select);
 		buttonPanel.add (add);
@@ -175,8 +180,8 @@ public class UserChoicePanel extends JPanel{
 		listScroller.setPreferredSize( new Dimension ( (int) (cliccabili.getPreferredSize().width*listRatio), 
 					(int) (cliccabili.getPreferredSize().height*listRatio) ) );
 
-		
-		
+		listScroller.setOpaque(false);
+
 		//add(s)
 		cliccabili.add(listScroller);
 		cliccabili.add(buttonPanel);
