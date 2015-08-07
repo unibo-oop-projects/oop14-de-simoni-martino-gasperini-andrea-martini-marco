@@ -1,14 +1,13 @@
-/**
- * 
- */
 package esseri;
 
 import javax.swing.JPanel;
 
 import controller.InsertionPanelController;
-
 /**
  * @author Andrea
+ *
+ *CiliegieEsplosive ha un attacco elevato e colpisce gli zombie vicini , come mostra il metodo faiRobe
+ *
  *
  */
 public class CiliegieEsplosive extends Consumabili {
