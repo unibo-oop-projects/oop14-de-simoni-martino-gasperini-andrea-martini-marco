@@ -1,15 +1,31 @@
 package esseri;
 
+import javax.swing.JPanel;
+
+import controller.InsertionPanelController;
+
+
+/*
+ * Lo zombiInformato ha con se un oggetto che lo difende dai primi colpi
+ * che gli infliggono le piante, poi però quando la vita dell'oggetto scende a 0
+ * lo zombiInformate prende i danni su se stesso
+ * 
+ * 
+ */
+
 public class ZombiInformato extends Zombi {
 	
-	public ZombiInformato(Posizione2D posizione) {
-		super(posizione);
+	
+	int tempo_in_ms=0;
+	
+	private double lifeOggetto = 30.0;
+	
+	public ZombiInformato(Posizione2D posizione,final InsertionPanelController<Azione,? extends JPanel> controller) {
+		super(posizione,controller,"zombiInformato.jpg");
+		super.tempo_richiesto = 1200;
 		// TODO Auto-generated constructor stub
 	}
 
-	private double lifeOggetto = 30.0;
-	
-	
 	@Override
 	public void prendiDanno(int danno) {
 		
@@ -23,43 +39,32 @@ public class ZombiInformato extends Zombi {
 				
 	}
 
-
 	public double getLifeOggetto(){
 		
 		return this.lifeOggetto;
 	}
 
 
-	public void azione() {
+	public void faiRobe(int tempo_trascorso,InsertionPanelController<Azione, ? extends JPanel> controller) {
 
 
+		if(this.canAct(tempo_trascorso)){
+			
 		while(this.lifeOggetto !=0){
-			
-			super.movimento();
-			
+        Attacco azioneDaImmettere = new Attacco( TipoEssere.PIANTA, new Posizione2D(-1,0),this.danno);
+		
+		azioneDaImmettere.inCasoDiFallimento = new Movimento( new Posizione2D(-1,0), this );
+		
+		this.controller.insert(azioneDaImmettere);
 		}
 		
-		super.zombieGetForward(0);
+		Attacco azioneDaImmettere = new Attacco( TipoEssere.PIANTA, new Posizione2D(-1,0),this.danno);
 		
-		movimento();
+		azioneDaImmettere.inCasoDiFallimento = new Movimento( new Posizione2D(-3,0),this);
 		
+		this.controller.insert(azioneDaImmettere);
+		
+		}		
 	}
 
-	/*
-	 * 
-	 * Override della funzione movimento della classe principale che mi serve perchè lo zombi 
-	 * informato quando perde l'oggetto si ferma per un momento e poi viaggia sparato piu veloce
-	 * degli altri zombi
-	 * 
-	 * 
-	 * 
-	 * @see esseri.iZombi#azione()
-	 */
-	@Override
-	public void movimento(){
-		
-	     this.posizione = this.posizione.setX(2);
-		
-	}
-			
 }
