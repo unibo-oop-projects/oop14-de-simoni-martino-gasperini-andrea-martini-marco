@@ -1,0 +1,38 @@
+package esseri;
+
+import javax.swing.JPanel;
+
+import controller.InsertionPanelController;
+
+/*
+ * Lo zombi segnaletico ha un cono sopra la testa che lo rende due volte piu resistente dello zombi comune
+ */
+
+public class ZombiSegnaletico extends Zombi {
+
+	
+	
+	public ZombiSegnaletico(Posizione2D posizione,InsertionPanelController<Azione, ? extends JPanel> _controller, String imgName) {
+
+		super(posizione, _controller, "Zombi_segnaletico");
+		this.life = Utility.ZOMBIE_VITA_ALTA;
+		
+	}
+
+	public void faiRobe(int tempo_trascorso,InsertionPanelController<Azione, ? extends JPanel> controller) {
+		// TODO 
+		
+		if(this.canAct(tempo_trascorso)){
+			
+			Attacco azioneDaImmettere = new Attacco( TipoEssere.PIANTA, new Posizione2D(-1,0),this.danno);
+			
+			azioneDaImmettere.inCasoDiFallimento = new Movimento( new Posizione2D(-1,0), this );
+			
+			this.controller.insert(azioneDaImmettere);
+			
+			
+		}
+	
+	
+	}
+}
