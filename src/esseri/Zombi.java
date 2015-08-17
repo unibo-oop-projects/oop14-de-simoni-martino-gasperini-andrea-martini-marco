@@ -1,4 +1,4 @@
-package esseri;
+package esseri; 
 
 import java.io.File;
 /*classe astratta che mi definisce tutte le caratteristiche comuni a tutti gl zombi
@@ -6,10 +6,12 @@ import java.io.File;
  * 
  */
 
+/**
+ * Astratta di ogni zombi
+ * 
+ * @author Martino De Simoni
+ */
 
-import javax.swing.JPanel;
-
-import controller.InsertionPanelController;
 
 public abstract class Zombi extends Essere implements IZombi {
 
@@ -18,17 +20,18 @@ public abstract class Zombi extends Essere implements IZombi {
 	
 	protected TipoTerreno tipoTerreno = TipoTerreno.CORTILE;
 	
-	protected static final String cartellaImmagini = System.getProperty("user.dir")+File.separatorChar+"zombi"+File.separatorChar
-			+"img"+File.separatorChar; //infallibile
+	protected static final String cartellaImmagini = System.getProperty("user.dir")+File.separatorChar+"img"+File.separatorChar
+			+"Zombi"+File.separatorChar; //infallibile
 	
-	public Zombi(final Posizione2D posizione, final InsertionPanelController<Azione, ? extends JPanel> _controller, 
-			final String imgName ){
+
+	public Zombi( final String imgName, final Double _life, final Double _danno, final Integer _tempo_richiesto, 
+			final TipoTerreno terreno){
 		
-		super(posizione, _controller, cartellaImmagini+imgName, TipoEssere.ZOMBIE);
+		super( cartellaImmagini+imgName, TipoEssere.ZOMBIE, _life, _danno,  _tempo_richiesto, terreno);
 	}
 		
 	
-	public void prendiDanno(int danno){
+	public void prendiDanno(double danno){
 		
 		 super.life-= danno;
 		
@@ -54,6 +57,11 @@ public abstract class Zombi extends Essere implements IZombi {
 		return super.danno;
 	}
 		
-	public void muori(){}
+	public void eseguireAllaMorte(){}
+	
+	public boolean isDead(){
 		
+		return this.life<=0;
+	}
+	
 }

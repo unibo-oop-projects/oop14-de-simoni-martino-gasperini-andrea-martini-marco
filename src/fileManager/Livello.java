@@ -12,13 +12,13 @@ import controller.Utility;
  * 
  */
 /* Andrebbe tutto final, ma la lettura/scrittura su file la lascio il più possibile C-like. 
- * Inoltre in caso ci siano più livelli di difficoltà, il controller del gioco potrebbe decidere di cambiare i dati dei livelli.
  *  */
 public class Livello {
 
 	public String nome;
-	public Vector<EntrataZombie> zombie = new Vector<>();
-	public int ricompensa_in_denaro; 
+	public final Vector<EntrataZombie> zombie = new Vector<>();
+	public Integer ricompensa_in_denaro; 
+	public Integer numero_zombie;
 	//Tecnicamente nelle ricompense ci possono essere anche altre piante, e forse anche altre cose ma non ricordo il gioco. Mi fermo qui per non sforare ancora di più il tempo di programmazione stabilito, ma lascio una porta aperta ad altri campi.
 	
 	

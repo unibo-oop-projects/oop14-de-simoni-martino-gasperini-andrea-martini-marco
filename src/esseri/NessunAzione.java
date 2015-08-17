@@ -1,3 +1,5 @@
+
+
 package esseri;
 
 /**
@@ -8,15 +10,18 @@ package esseri;
 
 public class NessunAzione extends Azione {
 	
-	public static final Azione nessunAzione = new NessunAzione(); //pattern Singleton
-	public static final Azione niente = nessunAzione; //alias
+	private static final NessunAzione nessunAzione = new NessunAzione(); //pattern Singleton
 	
-	private NessunAzione(){
+	public static NessunAzione getInstance(){
+	
+		return nessunAzione;
 		
-		this.animazione= 0; //Qui animazione č ancora un int.
-		this.inCasoDiFallimento = nessunAzione;
-		this.altraAzione = nessunAzione;
 	}
+	
+	 private NessunAzione(){
+	 }
+	
+	
 	
 }
 

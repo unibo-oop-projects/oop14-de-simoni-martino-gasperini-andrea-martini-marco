@@ -206,7 +206,9 @@ public class PlantChoicePanel extends JPanel {
 		
 		public PlantButton[] getChosenPlants(){
 			
-			return (PlantButton[]) chosenButtons.toArray();
+			PlantButton[] toBeReturned = chosenButtons.toArray(new PlantButton[chosenButtons.size()]);
+			
+			return toBeReturned;
 			
 		}
 		

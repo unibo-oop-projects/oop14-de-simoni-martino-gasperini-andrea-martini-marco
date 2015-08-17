@@ -3,7 +3,7 @@ package esseri;
 /**
  * 
  * @author Martino De Simoni
- *
+ * @author Marco Martini
  *
  * I campi sono double per dare la massima libert� al programmatore del controller. Consiglio l'utilizzo di int e una griglia di piante e zombie.
  *
@@ -56,7 +56,7 @@ public class Posizione2D {
 		return this.x;
 	}
 	
-	public double gety(){
+	public double getY(){
 		
 		return this.y;
 	}

@@ -2,22 +2,30 @@ package esseri;
 
 /**
  * 
- * @author Martino De Simoni
- *
  * Classe per comunicare al controller un movimento dell'oggetto che comunica.
+ *
+ * @author Martino De Simoni
  *
  */
 
 public class Movimento extends Azione{
 	
-	Essere chiSiMuove;
-	Posizione2D vettoreMovimento;
+	public final Posizione2D vettoreMovimento;
+    public final Posizione2D posizioneDiChiSiMuove;
+    public final Posizione2D doveSpostarsi;
+    public final IEssere chiSiMuove;
     
-    public Movimento(Posizione2D vettoreMovimento, Essere chiSiMuove){
+    public Movimento(Posizione2D vettoreMovimento, Posizione2D posizioneDiChiSiMuove, IEssere _chiSiMuove, Azione incasodifallimento){
+    	
+    	super(incasodifallimento);
 		
-		this.chiSiMuove = chiSiMuove;
+    	this.posizioneDiChiSiMuove = posizioneDiChiSiMuove;
+		
 		this.vettoreMovimento = vettoreMovimento;
 		
+		this.doveSpostarsi = vettoreMovimento.sumPositions(posizioneDiChiSiMuove);
+		
+		this.chiSiMuove = _chiSiMuove;
 	}
 	
 }

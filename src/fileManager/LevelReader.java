@@ -35,7 +35,7 @@ import java.util.HashMap;
  * T:= altriLivelli;
  * altriLivelli:= Livello "\n" altriLivelli | nihil;
  *
- * Livello:= "Inizio_livello\n" nome altriCampi "Fine_livello" altriLivelli ;
+ * Livello:= "Inizio_Livello\n" nome altriCampi "Fine_Livello" altriLivelli ;
  * 
  * nome:= "Livello: " nomeLivello "\n";
  * 
@@ -71,8 +71,8 @@ public class LevelReader extends FileManager {
 	protected final static String fineLivello = "Fine_Livello";
 	protected final static String nomeLivello = "Livello:";
 	protected final static String ricompensaInDenaro = "Soldi:";
-	protected final static String inizioElencoZombie = "Elenco_zombie";
-	protected final static String fineElencoZombie = "Fine_elenco";
+	protected final static String inizioElencoZombie = "Elenco_Zombie";
+	protected final static String fineElencoZombie = "Fine_Elenco";
 	
 	/**
 	 * 
@@ -117,7 +117,8 @@ public class LevelReader extends FileManager {
 		    		  		break;
 		    		  	
 		    		  	case ricompensaInDenaro:
-		    		  		l.ricompensa_in_denaro=Integer.parseInt(dati[contatore+1]); contatore++; break;
+		    		  	
+		    		  		l.ricompensa_in_denaro=new Integer(Integer.parseInt(dati[contatore+1])); contatore++; break;
 		    		  		 
 		    		  		
 		    		  	case inizioLivello:
@@ -128,14 +129,23 @@ public class LevelReader extends FileManager {
 		    		
 		    	  }
 		    	  contatore++; // sono su fineUtente, passo avanti
-		    	 
+		    	  l.numero_zombie = new Integer( l.zombie.size() );
+		    	  l.zombie.sort( (z1,z2)->z1.tempoInMs-z2.tempoInMs);
 		    	  livelli.put(l.nome,l);
 		      }
 		     
 		      return livelli;
 		    
 			}
-	
-	
+		
+	public static void main(String[] args){
+		
+
+		
 	}
+	
+	
+		
+	}
+	
 	

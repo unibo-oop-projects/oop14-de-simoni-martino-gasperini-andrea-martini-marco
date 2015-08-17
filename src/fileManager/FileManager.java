@@ -24,6 +24,10 @@ public abstract class FileManager {
 			this.file = new File (fileName);
 		
 		}
+
+		
+		
+	
 	
 	/**
 	 * Trasforma un file di testo in array di stringhe, contando lo spazio e l'a capo i blank fra parola e parola.
@@ -47,8 +51,8 @@ public abstract class FileManager {
 		     
 		      String s = new String(in);
 		      
-		      String z=s.replace("\n", " "); 
-		     
+		      String z=s.replace('\n', ' ').replace('\r', ' ').replace("  ", " ");
+		      
 		      String[] dati = z.split(" ");
 		      return dati;
 		    }

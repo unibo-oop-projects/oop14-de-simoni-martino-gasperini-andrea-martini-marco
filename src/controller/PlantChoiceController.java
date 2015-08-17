@@ -28,9 +28,7 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 
 	final private Giocatore g;
 	final private String gameMessage; 
-	final private String terminationString;
-	final private MasterPanelController master;
-	final private int maxPlant=6; //TODO a dir la verità dovrebbe andare nei dati del giocatore. 
+	final private int maxPlant=3; //TODO a dir la verità dovrebbe andare nei dati del giocatore. 
 	
 	/**
 	 * 
@@ -46,7 +44,7 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 	
 		g = _g;
 		gameMessage = _gameMessage;
-		terminationString = _terminationString;
+		panelID = _terminationString;
 		master = _master;
 		
 		
@@ -73,7 +71,7 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 		if(msg == gameMessage){
 			if(controlledPanel.getChosenPlantSize()==this.maxPlant){
 				
-				this.master.notifyMaster(terminationString, controlledPanel.getChosenPlants());
+				this.master.notifyMaster(panelID, controlledPanel.getChosenPlants());
 			}
 		}
 	}

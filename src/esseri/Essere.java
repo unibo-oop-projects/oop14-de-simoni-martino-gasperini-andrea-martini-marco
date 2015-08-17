@@ -10,46 +10,42 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
-import controller.InsertionPanelController;
-import esseri.Posizione2D;
 
 /**
  * @author Andrea
  * @author Marco
  * @author Martino
  */
-public abstract class Essere {
+public abstract class Essere implements IEssere {
 
-	InsertionPanelController<Azione, ? extends JPanel> controller;
-	protected int tempo_trascorso;
-	protected int tempo_richiesto;
+    protected int tempo_trascorso=0;
+	final protected Integer tempo_richiesto;
     protected double life;
-	Posizione2D posizione;
-	final public TipoEssere nome;
-	protected double danno;
+	public final TipoEssere nome;
+	protected final Double danno;
 	protected final BufferedImage img;
-	
+	protected final TipoTerreno terreno;
 	protected final static String cartellaImmaginiEsseri = System.getProperty("user.dir")+File.separatorChar+"img"+File.separatorChar; //infallibile 
 	
 	//Costruttori
 	
 	//TODO avvicinare i costruttori delle altre classi a questo tipo 
-	public Essere(final Posizione2D _posizione,final InsertionPanelController<Azione,? extends JPanel> _controller, final String path,
-			final TipoEssere _nome){
+	public Essere( final String path, final TipoEssere _nome, final Double _life, final Double _danno, 
+			final Integer _tempo_richiesto, final TipoTerreno _terreno ){
 		
 		nome = _nome;
-		controller = _controller;
-		posizione = _posizione;
+		terreno = _terreno;
 		img = initImg(path);
-	
+		life = new Double ( _life.doubleValue());
+		danno = new Double (_danno.doubleValue());
+		tempo_richiesto = new Integer( _tempo_richiesto.intValue());
 	}
 	
 	protected boolean canAct(int tempo){ // side effect su tempo_in_ms
 		
-		this.tempo_trascorso+=tempo_trascorso;
-		if(tempo_trascorso>tempo_richiesto){
+		this.tempo_trascorso+=tempo;
+		if(tempo_trascorso>=tempo_richiesto){
 			this.tempo_trascorso-=tempo_richiesto;
 			return true;
 		}
@@ -59,18 +55,24 @@ public abstract class Essere {
 	public double getLife(){
 	return this.life;	
 	}
-	
-	public String getPosizione(){	
-	return this.posizione.getPosition();
-	}
 
-	public int getTempo_trascorso() {
+	public int getTempoTrascorso() {
 		return tempo_trascorso;
 	}
 
-	public TipoEssere getNomeEsseri(){
+	public int getTempoRichiesto(){
+		return tempo_richiesto;
+	}
+	
+	public TipoEssere getTipoEssere(){
 		return this.nome;
 	}
+	
+	@Override
+	public BufferedImage getImg() {
+		return img;
+	}
+
 	
 	/**
 	 * 

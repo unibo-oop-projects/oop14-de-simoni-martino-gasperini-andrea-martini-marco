@@ -31,7 +31,6 @@ public class MenuController extends PanelController<MenuPanel> {
 	private final String userChoiceMessage;
 	private final String exitMessage;
 	//Stringhe per notificare il master
-	private final String slaveTermination;
 	
 	/**
 	 * Inizializza lo stato del controller.
@@ -52,7 +51,7 @@ public class MenuController extends PanelController<MenuPanel> {
 		gameMessage = game;
 		optionsMessage = options;
 		userChoiceMessage = userChoice;
-		slaveTermination = termination;
+		panelID = termination;
 		exitMessage = exit;
 		
 		master = _master;
@@ -74,24 +73,24 @@ public class MenuController extends PanelController<MenuPanel> {
 		
 		if( msg == gameMessage){
 			
-			master.notifyMaster(slaveTermination, gameMessage );
+			master.notifyMaster(panelID, gameMessage );
 			
 		}
 		else if( msg == optionsMessage){
 			
-			master.notifyMaster(slaveTermination, optionsMessage );
+			master.notifyMaster(panelID, optionsMessage );
 
 		}
 		else if( msg == userChoiceMessage){
 			
-			master.notifyMaster(slaveTermination, userChoiceMessage );
+			master.notifyMaster(panelID, userChoiceMessage );
 
 			
 		}
 		
 		else if(msg == exitMessage){
 			
-			master.notifyMaster(slaveTermination, exitMessage );
+			master.notifyMaster(panelID, exitMessage );
 		}
 		
 	}

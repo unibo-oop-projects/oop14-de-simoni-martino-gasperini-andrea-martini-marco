@@ -9,6 +9,12 @@ package controller;
 
 public abstract class SlaveController implements ISlaveController{
 
+	/**
+	 * Master del controller slave.
+	 */
 	protected MasterPanelController master;
-	
+	/**
+	 * Stringa per identificarsi al master.
+	 */
+	protected String panelID; 
 }

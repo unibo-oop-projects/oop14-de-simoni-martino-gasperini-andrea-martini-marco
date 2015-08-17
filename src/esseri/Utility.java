@@ -1,5 +1,12 @@
 package esseri;
 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+import javax.imageio.ImageIO;
+
 /**
  * 
  * @author Martino De Simoni
@@ -45,6 +52,11 @@ public final class Utility {
 	public final static double ZOMBIE_DANNO_MEDIO=2D;
 	public final static double ZOMBIE_DANNO_ALTA=3D;
 	
+			//tempo in ms
+	public final static int ZOMBIE_TEMPO_BASSO=2000;
+	public final static int ZOMBIE_TEMPO_MEDIO=3000;
+	public final static int ZOMBIE_TEMPO_ALTO=4000;
+	
 	
 	//Piante
 	
@@ -57,6 +69,26 @@ public final class Utility {
 	public final static double PIANTA_DANNO_MEDIO=2D;
 	public final static double PIANTA_DANNO_ALTO=3D;
 	
+	public final static int PIANTA_TEMPO_BASSO=1000;
+	public final static int PIANTA_TEMPO_MEDIO=2000;
+	public final static int PIANTA_TEMPO_ALTO=3000;
+	
+	/**
+	 * 
+	 * @param filePath Percorso del file da cui prendere l'immagine.
+	 * @return L'immagine.
+	 */
+	protected static BufferedImage initImg(String filePath){
+		
+		BufferedImage img = null;
+		try{
+			img = ImageIO.read(Files.newInputStream(Paths.get(filePath)));
+		} catch(IOException e){
+			System.out.println(e);
+		}
+		
+		return img;
+		}
 	
 	
 }

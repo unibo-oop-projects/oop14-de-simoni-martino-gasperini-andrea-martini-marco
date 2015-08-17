@@ -10,17 +10,21 @@ package esseri;
 
 public class Attacco extends Azione {
 	
-	TipoEssere chiAttaccare; //Piante? Zombie? Pallini? Uso le enum perchÄ� sono piÅ¯ facili da usare. 
-	Posizione2D distanzaDaAttaccante;
+	public final TipoEssere chiAttaccare; //Piante? Zombie? Pallini? Uso le enum perchÄ� sono piÅ facili da usare. 
+	public final Posizione2D distanzaDaAttaccante;
+	public final Posizione2D posizioneAttaccante;
+	public final Posizione2D doveAttaccare;
 	
-	double danno; 
+	public final Double danno; 
 	
-	public Attacco(TipoEssere nome,Posizione2D distanzaDaAttaccante,double danno){
+	public Attacco(TipoEssere _chiAttaccare,Posizione2D _distanzaDaAttaccante,double _danno,Azione inCasoDiFallimento,Posizione2D _posizioneAttaccante){
+		super(inCasoDiFallimento);
+	    this.chiAttaccare = _chiAttaccare;
+		this.distanzaDaAttaccante = _distanzaDaAttaccante;
+		this.danno = _danno;
+		this.posizioneAttaccante = _posizioneAttaccante;
 		
-	    this.chiAttaccare = nome;
-		this.distanzaDaAttaccante = distanzaDaAttaccante;
-		this.danno = danno;
-		
+		this.doveAttaccare = posizioneAttaccante.sumPositions(distanzaDaAttaccante);
 	}
 	
 }

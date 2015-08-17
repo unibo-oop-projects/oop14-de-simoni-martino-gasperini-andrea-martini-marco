@@ -2,9 +2,9 @@ package esseri;
 
 /**
  * 
- * @author Martino De Simoni
- *
  * Comunica la creazione di un pallino, di un altro zombie..
+ *
+ * @author Martino De Simoni
  *
  */
 
@@ -14,10 +14,13 @@ package esseri;
 
 public class Creazione extends Azione {
 
-	Essere cosaCreare;	
+	public final Essere cosaCreare;
+	public final Posizione2D doveCreare;
     
-    public Creazione(Essere essere){
-		
+    public Creazione(Essere essere,Azione incasodifallimento,Posizione2D doveCreare){
+    	
+    	super(incasodifallimento);
+		this.doveCreare=doveCreare;
 		this.cosaCreare = essere;
 	}
     

@@ -1,10 +1,10 @@
 package controller;
 
 import fileManager.Giocatore;
-
 import fileManager.NessunGiocatore;
 import fileManager.UserDataManager;
 import gui.MainFrame;
+import gui.PlantButton;
 import gui.Utility;
 
 import java.awt.EventQueue;
@@ -31,7 +31,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 	private final String menuMessage = "menù";
 	private final String userChoiceMessage = "userChoice";
 	private final String plantChoiceMessage = "scelta";
-	private final String trueGameMessage = "game";
+	private final String trueGameMessage = "game"; //Messaggio per il controller del gioco vero e proprio, senza la scelta delle piante nè niente
 	private final String optionsMessage = "options";
 	private final String exitMessage = "exit";
 	
@@ -47,7 +47,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 	public FrameController(){
 		
 		frame = new MainFrame(gui.Utility.title,Utility.logo );
-		dataManager = new UserDataManager( controller.Utility.fileDatiUtenti ); //deve davvero stare qui?
+		dataManager = new UserDataManager( controller.Utility.FILE_DATI_UTENTE ); //deve davvero stare qui?
 
 	}
 	/**
@@ -93,7 +93,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 	@Override
 	public void notifyMaster(String msg, Object args) {
 		
-		if (msg==menuMessage){ 
+		if (msg==menuMessage){ //Siamo nel menù
 			
 			//Il secondo argomento è l'id del PanelController a cui si vuole passare
 			if( (String) args == userChoiceMessage) {
@@ -102,7 +102,8 @@ public class FrameController extends MasterPanelController implements Runnable {
 				slaves.clear(); 
 				frame.removeAll();
 				this.frame.setVisible(false);
-				//ricomincia da capo 
+				frame.dispose();
+				//ricomincia da capo - easy expensive way -
 				new FrameController().plantsVsZombies(); 
 				
 			}
@@ -112,36 +113,70 @@ public class FrameController extends MasterPanelController implements Runnable {
 			else if ( (String) args == plantChoiceMessage) {
 				
 				slaves.get(msg).slaveHasTerminated();
+				
 				PlantChoiceController p = new PlantChoiceController(plantChoiceMessage, trueGameMessage, g, this, frame.getSize());
 				frame.setMainPanel(p.controlledPanel, true);
-				p.run(); //Alla fine del metodo, p viene preso dal garbage collector
+				
+				slaves.put((String) args, p);
+				slaves.get((String)args).run();
+				
+				p.run(); 
+				
+				
 			}
 		
-			else if ( (String) args == exitMessage) {
+			else if ( (String) args == exitMessage) { 
 				
 				dataManager.salvaGiocatore(g); //Dovrebbe davvero stare qui? Il dataManager deve stare nella classe di chi assegna il frame? O i controller possono inizializzare una parte del loro stato?
 				System.exit(0);
 				
 			}
 			
-		} else if(msg==userChoiceMessage){ 
-			//può andare solo al menu, il secondo argomento è il giocatore selezionato
+		} else if(msg==userChoiceMessage){  //Siamo al pannello di scelta utente
+			//può andare solo al menu, il secondo argomento args è il giocatore selezionato
+
+			slaves.get(userChoiceMessage).slaveHasTerminated();
+			
 			g = (Giocatore) args;
+			
 			
 			MenuController menu = new MenuController( g, menuMessage,plantChoiceMessage, optionsMessage,userChoiceMessage,exitMessage,this);
 			slaves.put(menuMessage, menu);
-			
-			slaves.get(userChoiceMessage).slaveHasTerminated();
-			
 			frame.setMainPanel( slaves.get(menuMessage).getControlledPanel(), true);
 			slaves.get(menuMessage).run();
 			
-		} else if(msg==plantChoiceMessage){
+		} else if(msg==plantChoiceMessage){ //Siamo alla scelta delle piante, si può andare solo al gioco
+			
+			slaves.get(msg).slaveHasTerminated();// questa riga non deve essere eseguita, a differenza che nelle altre casistiche, perchè il controller di scelta piante non rimane in memoria, assieme al suo pannello
+			slaves.remove(msg);
+			
+			GameController game = new GameController( controller.Utility.FILE_LIVELLI, (PlantButton[]) args, this, g, trueGameMessage );
+			slaves.put(trueGameMessage, game);
+			frame.setMainPanel( slaves.get(trueGameMessage).getControlledPanel(), true);
+			slaves.get(trueGameMessage).run();	
+			
 			
 		} else if(msg==optionsMessage){
+			//TODO Implementare le opzioni
+			
+		} else if(msg==plantChoiceMessage){
+		
+		// slaves
+			
+		} else if(msg==trueGameMessage){
+			
+			slaves.get(msg).slaveHasTerminated();
+		//	slaves.remove(msg);
+			//L'argomento è true solo se si ha vinto
+			if((boolean) args) 
+				System.out.println("Hai vinto!"); //Messaggio di vittoria, versione povera. Andrebbe una form.
+			else
+				System.out.println("Peccato! Hai perso, ma sarai più fortunato la prossima volta");
+			//Si passa al menù
+			frame.setMainPanel( slaves.get(menuMessage).getControlledPanel(),true);
+			slaves.get(menuMessage).run();
 			
 		}
-		
 	}
 
 	

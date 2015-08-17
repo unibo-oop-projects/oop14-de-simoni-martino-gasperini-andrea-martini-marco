@@ -1,5 +1,5 @@
 package esseri;
 
-public interface IZombi {
+public interface IZombi extends IEssere{
 
 }

@@ -26,7 +26,6 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 
 	private final UserDataManager dataManager;
 	//Stringhe di notifica del controller
-	private final String slaveTermination;
 	private final String remove = "remove"; //Uso interno, il Master non c'entra
 	private final String addByDialog = "addByDialog"; //Uso interno, il Master non c'entra
 	
@@ -34,7 +33,7 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 																							final MasterPanelController master){
 		
 		this.master = master;
-		this.slaveTermination = terminationString;
+		this.panelID = terminationString;
 		this.frame = frame;
 		dataManager = _dataManager;
 		
@@ -47,7 +46,7 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 			}
 		//Fine stralcio
 		
-		controlledPanel = new UserChoicePanel( gui.Utility.sfondo, this.set, this,slaveTermination,remove,addByDialog, frame.getSize() ); //Il pannello deve stare qui, altrimenti: o l'oggetto di questa classe viene mandato come thread, o viene chiesto l'inserimento da JDialog di un nome utente prima che il pannello faccia parte del frame associato.
+		controlledPanel = new UserChoicePanel( gui.Utility.sfondo, this.set, this,panelID,remove,addByDialog, frame.getSize() ); //Il pannello deve stare qui, altrimenti: o l'oggetto di questa classe viene mandato come thread, o viene chiesto l'inserimento da JDialog di un nome utente prima che il pannello faccia parte del frame associato.
 		
 	}
 
@@ -138,11 +137,11 @@ public class UserChoiceController extends InsertionPanelController<String, UserC
 
 		}
 		
-		else if (msg==this.slaveTermination) {
+		else if (msg==this.panelID) {
 			
 			if( !controlledPanel.getList().isSelectionEmpty() ){ // se qualcosa è selezionato
 				//primo argomento: identificativo. Secondo argomento: giocatore selezionato.
-				master.notifyMaster( slaveTermination, dataManager.cercaGiocatoreInFile( controlledPanel.getList().getSelectedValue() ));	
+				master.notifyMaster( panelID, dataManager.cercaGiocatoreInFile( controlledPanel.getList().getSelectedValue() ));	
 			}
 			
 		}

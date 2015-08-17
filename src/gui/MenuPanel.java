@@ -91,7 +91,7 @@ public void update(final Graphics j){
 		g=_g;
 		
 		background = _background;
-		
+
 		this.setLayout( new BorderLayout() );
 		
 		JPanel buttonsPanel = new JPanel( new FlowLayout() );
@@ -124,9 +124,7 @@ public void update(final Graphics j){
 			   this.controller.notifyController( exitMessage );
 		});
 		
-		this.setPreferredSize( getMaximumSize() );
-		
-		update(this.getGraphics());
+	
 	}
 	
 }

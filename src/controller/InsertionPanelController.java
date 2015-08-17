@@ -27,7 +27,7 @@ public abstract class InsertionPanelController <X, Y extends JPanel> extends Pan
 	 * Insieme di oggetti inseriti.
 	 */
 	
-	protected HashSet<X> set;
+	protected HashSet<X> set = new HashSet<>();
 	
 	/**
 	 * Toglie un elemento. Consigliato l'override.

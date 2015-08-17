@@ -1,24 +1,24 @@
 Inizio_dati_utente
-Nome: ciccio
-Livello: 1
-Piante_sbloccate: Girasole Bucaneve AndreaGasperiniVersionePianta fine_piante
-Soldi: 0
-Fine_dati_utente
-Inizio_dati_utente
 Nome: f_r
-Livello: 1
+Livello: Livello_1
 Piante_sbloccate: fine_piante
 Soldi: 0
 Fine_dati_utente
 Inizio_dati_utente
 Nome: ciccio_pasticcio
-Livello: 1
+Livello: Livello_1
 Piante_sbloccate: fine_piante
 Soldi: 0
 Fine_dati_utente
 Inizio_dati_utente
 Nome: ghijk
-Livello: 1
+Livello: Livello_1
 Piante_sbloccate: fine_piante
+Soldi: 0
+Fine_dati_utente
+Inizio_dati_utente
+Nome: ciccio
+Livello: Livello_1
+Piante_sbloccate: Girasole Bucaneve AndreaGasperiniVersionePianta fine_piante
 Soldi: 0
 Fine_dati_utente
