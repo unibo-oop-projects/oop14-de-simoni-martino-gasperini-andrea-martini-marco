@@ -53,7 +53,7 @@ public void update(final Graphics j){
 		dati = new JLabel(Utility.name + ": " + g.nome + "  " 
 							  + Utility.money + ": " + g.soldi);
 		
-		
+
 		dati.setHorizontalAlignment(this.getWidth()/2);
 		
 		this.add(dati,BorderLayout.CENTER);

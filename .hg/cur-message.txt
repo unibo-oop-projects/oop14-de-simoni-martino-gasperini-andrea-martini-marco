@@ -1,1 +1,1 @@
-Versione quasi funzionante
+Versione quasi funzionante, problema nel panel che non visualizza

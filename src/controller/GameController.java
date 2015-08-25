@@ -2,6 +2,7 @@ package controller;
 
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
+import java.util.Vector;
 
 import esseri.Attacco;
 import esseri.Azione;
@@ -91,10 +92,12 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 	
 	
 	
-	//TODO potrei ricollegare questo metodo a quello sotto
+	//TODO devo ricollegare questo metodo a quello sotto
 	public void notifyController(String msg) {
 		
 		if(msg == shovel) notifyController( (Object) msg );
+		//else if ( la stringa è una posizione ) fai il parse e passa la posizione
+		else notifyController( (Object) msg); //altrimenti è il nome di una pianta
 	}
 
 	public void notifyController(Object msg) {
@@ -104,13 +107,13 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			boolean msgIsAPlantName=false;
 			
 			for(PlantButton p: this.plantButtons) {
-				Boolean.logicalOr(msgIsAPlantName, p.getID().compareTo( (String) msg)==0 );
-				if (p.getID().compareTo( (String) msg) == 0) pianta = (String) msg;
+				if( Boolean.logicalOr(msgIsAPlantName, p.getID().compareTo( (String) msg)==0 ) )
+					 actionType = creation; //Se il messaggio corrisponde ad almeno uno dei nomi delle piante, allora dopo bisogna creare 
+				if (p.getID().compareTo( (String) msg) == 0) pianta = (String) msg; 
 			}
-				
-			if(msgIsAPlantName) actionType = creation;
 			
 			if(msg == shovel) actionType = shovel;
+		
 		}
 		else if(msg instanceof Posizione2D){
 			
@@ -118,7 +121,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			int x = (int) pos.getX();
 			int y = (int) pos.getY();
 			if(actionType==creation ){
-				//TODO crea una pianta
+				//TODO crea una pianta, debug
 				try {
 					@SuppressWarnings("unchecked")
 					Class<? extends Pianta> nuovaPianta = (Class<? extends Pianta>) Class.forName("esseri."+pianta); //Mette la pianta di cui ha preso prima il nome cliccando il bottone ( richiamando notifyController("Sparapallino"), tipo)
@@ -137,7 +140,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 				
 				//TODO togli una pianta
 				if(zolle[y][x].getContainedBeing().getTipoEssere()==TipoEssere.PIANTA)
-					eraseSquare(zolle[y][x], false);
+					eraseSquare(zolle[y][x]);
 			}
 		
 		}
@@ -176,7 +179,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 					if(zolle[y][x].getContainedBeing().isDead() ) {
 
 						zolle[y][x].getContainedBeing().eseguireAllaMorte();
-						eraseSquare( zolle[x][y],false ); 
+						eraseSquare( zolle[x][y]); 
 						
 						}
 					
@@ -196,7 +199,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 					if( areLegalCoordinates(x,y) && zolle[y][x].canContain( chiSiMuove) ){
 						
 					zolle[y][x].setBeing( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()].getContainedBeing() );
-					eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()],true );
+					eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] );
 				    System.out.println("Zombie arrivato in posizione" + x + " " + y);
 				}
 								
@@ -207,7 +210,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 						tosaerbaMangiato[(int) movimento.doveSpostarsi.getY()]=true; //Gnam
 					else perso = true; //Tosaerba già mangiato
 			
-					eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()],false ); //Lo zombie esce di scena
+					eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] ); //Lo zombie esce di scena
 					
 				}
 				else esaudisciRichiesta( azioneGenerica.inCasoDiFallimento );
@@ -289,8 +292,8 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			
 		this.controlledPanel.setVisible(true);
 
-		HashMap<Posizione2D,BufferedImage> immagini = new HashMap<>();
-		
+		Vector<BufferedImage> immagini = new Vector<>(COLS*ROWS);
+
 		for(int i=0;i<ROWS;i++)
 			for(int j=0;j<COLS;j++){
 				zolle[i][j] = new Quadratino(TipoTerreno.CORTILE, gui.Utility.erba); //Solo il livello del cortile per adesso
@@ -323,11 +326,13 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 
 			int start_turn_time = (int) System.currentTimeMillis();
 			boolean zombieNonAggiunto;
-			
+			immagini = new Vector<>();
+			int i =0;
 			for(int y=0;y<ROWS;y++)
 				for(int x=0;x<COLS;x++){
 					zolle[y][x].getContainedBeing().faiRobe(Utility.TICK, this, new Posizione2D(x,y) );
-					immagini.put(new Posizione2D(x,y), zolle[y][x].getContainedBeing().getImg() );	
+					immagini.add(i, zolle[y][x].getContainedBeing().getImg() );	
+				    i++;
 				}
 					
 			
@@ -378,9 +383,9 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 		this.master.notifyMaster(this.panelID, vinto );
 	}
 
-	protected void eraseSquare( Quadratino q, boolean spostamento){
+	protected void eraseSquare( Quadratino q ){
 		
-		if(!spostamento && q.getContainedBeing() instanceof Zombi) zombieRimasti--; 
+		if( q.getContainedBeing().isDead() && q.getContainedBeing() instanceof Zombi) zombieRimasti--; 
 		if(zombieRimasti<=0 && !perso) vinto=true;
 		q.makeEmpty();
 		

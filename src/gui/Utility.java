@@ -80,7 +80,9 @@ public final class Utility {
 	
 	public static final String name = "Nome";
 	public static final String money = "Soldi";
-
+	
+	public static final String defeat = "Peccato! Hai perso, ma sarai più fortunato la prossima volta";
+	public static final String victory = "Hai vinto!";
 /**
  * 
  * @param fileName Percorso del file da cui prendere l'immagine.

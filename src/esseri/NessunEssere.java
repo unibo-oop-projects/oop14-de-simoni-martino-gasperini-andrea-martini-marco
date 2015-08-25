@@ -1,5 +1,7 @@
 package esseri;
 
+import gui.NessunImmagine;
+
 import java.awt.image.BufferedImage;
 
 import javax.swing.JPanel;
@@ -60,7 +62,7 @@ public class NessunEssere implements IEssere {
 
 	@Override
 	public BufferedImage getImg() {
-		return null;
+		return NessunImmagine.getInstance();
 	}
 
 	@Override

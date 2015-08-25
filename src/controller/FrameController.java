@@ -169,9 +169,9 @@ public class FrameController extends MasterPanelController implements Runnable {
 		//	slaves.remove(msg);
 			//L'argomento è true solo se si ha vinto
 			if((boolean) args) 
-				System.out.println("Hai vinto!"); //Messaggio di vittoria, versione povera. Andrebbe una form.
+				System.out.println(Utility.victory); //Messaggio di vittoria, versione povera. Andrebbe una form.
 			else
-				System.out.println("Peccato! Hai perso, ma sarai più fortunato la prossima volta");
+				System.out.println(Utility.defeat);
 			//Si passa al menù
 			frame.setMainPanel( slaves.get(menuMessage).getControlledPanel(),true);
 			slaves.get(menuMessage).run();

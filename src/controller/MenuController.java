@@ -98,6 +98,7 @@ public class MenuController extends PanelController<MenuPanel> {
 	@Override
 	public void run() {
 		this.controlledPanel.setVisible(true);
+		this.controlledPanel.update(this.controlledPanel.getGraphics());
 	}
 	
 }

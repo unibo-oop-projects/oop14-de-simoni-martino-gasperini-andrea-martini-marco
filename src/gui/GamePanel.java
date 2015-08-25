@@ -10,6 +10,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
+import java.util.Vector;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -18,13 +19,15 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import controller.InsertionPanelController;
 import controller.PanelController;
+import esseri.Azione;
 import esseri.NessunEssere;
 import esseri.Posizione2D;
 
 /**
  * 
- * Da questo pannello si gioca alla partita di campagna.
+ * Da questo pannello si gioca alla partita della campagna.
  *
  * @author Martino De Simoni 
  */
@@ -36,9 +39,6 @@ import esseri.Posizione2D;
  * 
  * 
  */
-
-//TODO la classe dovrebbe più generica, mentre qui di default viene per esempio messo lo sfondo dell'erba
-//richiedere nel costruttore un InsertionPanelController<Azione, ? extends GamePanel>
 
 @SuppressWarnings("unused")
 public class GamePanel extends JPanel {
@@ -53,63 +53,68 @@ public class GamePanel extends JPanel {
 	private final Integer ROWS;
 	private final JPanel griglia;
 	private final String shovelMessage;
-	private final PanelController<GamePanel> controller;
-	private HashMap<Posizione2D,BufferedImage> immagini = new HashMap<>(); 
+	private final InsertionPanelController<Azione, ? extends GamePanel> controller;
+	private Vector<BufferedImage> immagini = new Vector<>(); 
+	//private final Vector<BufferedImage> immaginiDelTerreno;
 	
-	private void setImmagini(HashMap<Posizione2D,BufferedImage> nuoveImmagini){
+	private void setImmagini(Vector<BufferedImage> nuoveImmagini){
 		
 		immagini = nuoveImmagini;
 		
 	}
 	
-	/*
-	 * L'erba viene fatta tutta di un colore per mancanza di immagini. Commento il codice come davvero dovrebbe essere e 
-	 * implemento un surrogato.
-	 */
 	
+	//TODO in questa versione primitiva, c'è solo erba e l'erba è tutta di un colore. In una versione migliore, le immagini dei terreni viene passata in un vector al costruttore del pannello 
 	private void colorGrid(final JPanel gridLayoutPanel, Integer rows, Integer cols ){
 		
-		int r=0,c=0;
-		for (r=0;r<ROWS;r++)
-			for(c=0;c<COLS;c++){
-		//		if( (r+c) % 2  == 0) griglia.add(new JLabel(Utility.greenGrass));
-		//		else if (r%2== 0 ) griglia.add(new JLabel(Utility.darkGreenGrass));
-		//		else griglia.add(new JLabel(Utility.lightGreenGrass));
-				BufferedImage essere = immagini.get( new Posizione2D(c,r) );
+		gridLayoutPanel.removeAll();
+		
+		int i=0,j=0;
+		for (i=0;i<immagini.size();i++){
+		
+				BufferedImage essere = immagini.get( i );
 				
 				JLabel l;
 				
-				if(essere == null)
-					l=new JLabel( new ImageIcon( Utility.erba) ); //TODO sì, ok, ma posso solo sperare vada nella posizione giusta
-				else
-					l=new JLabel( (Icon) (Utility.mergeImage(Utility.erba,essere) ) ) ;
-
-				gridLayoutPanel.add(l);
+				if(essere == gui.NessunImmagine.getInstance() ){ //mi sento più al sicuro senza null in giro..
+					l=new JLabel( new ImageIcon( Utility.erba) ); 
+				}else{
+					l=new JLabel( new ImageIcon ( Utility.mergeImage( Utility.erba,essere ) ) ) ;
+				}
+				
+				gridLayoutPanel.add(l,i);
 			}
-		
+
 	}
+	/**
+	 * Update del pannello di gioco.
+	 * @param nuoveImmagini Nuove immagini degli esseri da visualizzare
+	 * @param soli Soli spendibili da visualizzare
+	 */
+	public void updatePiante (Vector<BufferedImage> nuoveImmagini, int soli){
 	
-	public void updatePiante (HashMap<Posizione2D,BufferedImage> nuoveImmagini, int soli){
-		
 		super.update(this.getGraphics());
-		
+		this.setSize(getPreferredSize());
+
 		setImmagini(nuoveImmagini);
 		colorGrid(griglia,ROWS,COLS);
+
 		
 	}
 	
 	
 	public GamePanel ( final PlantButton[] _plantButtons, int _cols, int _rows,
-			final PanelController<GamePanel> _controller, final String _shovelMessage, int soli) {
+			final InsertionPanelController<Azione, ? extends GamePanel> _controller, final String _shovelMessage, int soliIniziali) {
 		
 		shovelMessage = _shovelMessage;
 		controller = _controller;
 		COLS = _cols;
 		ROWS = _rows;
-		suns = soli;
+		suns = soliIniziali;
 		plantButtons = _plantButtons;
-		
-		this.setLayout(new BorderLayout() );
+	    immagini = new Vector<>(ROWS*COLS); 
+
+	    this.setLayout(new BorderLayout() );
 		//Inizializzo il pannello in alto. Per chiarimenti, guardare una schermata del gioco originale
 		JPanel pannelloInAlto = new JPanel( new FlowLayout() ); 
 			//Inizializzo il robo dei soli
@@ -153,7 +158,7 @@ public class GamePanel extends JPanel {
 		colorGrid(griglia,ROWS,COLS);
 		
 		this.add(griglia, BorderLayout.CENTER);
-		
+
 		/*
 		 * Ora sembrerà che stia violentando il pattern mvc mettendo un pizzico di logica nella view:
          *  se viene cliccato un bottone, notifica il controller (già implementato)
