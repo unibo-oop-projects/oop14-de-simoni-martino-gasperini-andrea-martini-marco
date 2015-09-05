@@ -47,7 +47,8 @@ public final class Utility {
 	private static final String cartellaImmagini = System.getProperty("user.dir")+File.separatorChar+"img"+File.separatorChar; //infallibile
 																									       
 	public static final boolean FULLSCREEN = true;
-	public static final int razioWhenNotFullScreen = 2;
+	public static final int verticalRazioWhenNotFullScreen = 2;
+	public static final int orizontalRazioWhenNotFullScreen = 2;
 		//Scelta discutibile mettere le immagini qui, dato che verranno utilizzate dal controller. Nel progetto "Piante contro Zombie", è assolutamente meglio qui.
 	public static final BufferedImage logo = initImg("logo.jpg");
 	public static final BufferedImage sfondo = initImg("sfondo.jpg"); 
@@ -147,7 +148,12 @@ private static BufferedImage initImg(String fileName){
 		return combined;
 		
 		}
-
 	
+	//TODO esiste un modo migliore di implementare questo metodo
+	public static boolean isAValidImage(final BufferedImage img){
+		
+		if(img==null || img==NessunImmagine.getInstance() ) return false;
+		return true;
+	}
 	
 }

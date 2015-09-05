@@ -138,7 +138,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			}
 			else if (actionType==shovel){
 				
-				//TODO togli una pianta
+				//TODO togli una pianta, debug
 				if(zolle[y][x].getContainedBeing().getTipoEssere()==TipoEssere.PIANTA)
 					eraseSquare(zolle[y][x]);
 			}
@@ -146,7 +146,106 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 		}
 	}
 	
+	protected void esaurisciAttacco(Attacco attacco){
+		
+		int x = (int) attacco.doveAttaccare.getX();
+		int y = (int) attacco.doveAttaccare.getY();
+		
+		if( areLegalCoordinates(x,y) && zolle[y][x].getContainedBeing().getTipoEssere()==attacco.chiAttaccare) {
+			
+			zolle[y][x].getContainedBeing().prendiDanno( attacco.danno.doubleValue() );
+			
+			if(zolle[y][x].getContainedBeing().isDead() ) {
+
+				zolle[y][x].getContainedBeing().eseguireAllaMorte();
+				eraseSquare( zolle[x][y]); 
+				
+				}
+			
+			}
+		else esaudisciRichiesta( attacco.inCasoDiFallimento );
+		
+	}
 	
+	/**
+	 * Esaurimento di una richiesa di movimento in orizzontale o verticale
+	 */
+	protected void esaurisciMovimento(Movimento movimento){
+		
+		int x = (int) movimento.doveSpostarsi.getX();
+		int y = (int) movimento.doveSpostarsi.getY();
+		
+		IEssere chiSiMuove = movimento.chiSiMuove;
+		if( ! ( chiSiMuove instanceof Pallino ) ){
+			
+			if( areLegalCoordinates(x,y) && zolle[y][x].canContain( chiSiMuove) ){
+				
+			zolle[y][x].setBeing( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()].getContainedBeing() );
+			eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] );
+		    System.out.println("Zombie arrivato in posizione" + x + " " + y);
+		}
+						
+		//TODO debug
+		else if( movimento.chiSiMuove instanceof Zombi && movimento.doveSpostarsi.getX()<0 ){ //uno zombie arriva in fondo e si mangia un tosaerba
+			System.out.println("Zombie arrivato in fondo");
+			if( !tosaerbaMangiato[(int) movimento.doveSpostarsi.getY()] ) 
+				tosaerbaMangiato[(int) movimento.doveSpostarsi.getY()]=true; //Gnam
+			else perso = true; //Tosaerba già mangiato
+	
+			eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] ); //Lo zombie esce di scena
+			
+		}
+		else esaudisciRichiesta( movimento.inCasoDiFallimento );
+
+	}
+		
+		else if(  chiSiMuove instanceof Pallino)  { //Un pallino si sta muovendo
+			
+			if( ! (zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()].getContainedBeing() 
+					instanceof Zombi )){//Se non c'è uno zombie il pallino va avanti
+				
+				pallini[y][x] =  pallini[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()];
+				pallini[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] = null; //TODO mettere NessunEssere.getInstance() quando la classe pallino sarà a posto
+				
+			}
+			else  esaudisciRichiesta( movimento.inCasoDiFallimento ); //Il pallino attacca lo zombie (?)
+			
+		}
+	
+		
+		
+	}
+
+	protected void esaurisciCreazione(Creazione creazione){
+		
+		int x = (int) creazione.doveCreare.getX();
+		int y = (int) creazione.doveCreare.getY();
+		if ( ! (creazione.cosaCreare instanceof Pallino) ){
+		if( areLegalCoordinates(x,y) && zolle[y][x].isEmpty() ){
+		
+			zolle[y][x].setBeing( (IEssere) creazione.cosaCreare) ;
+		
+			}
+		//ma se è un pallino o un consumabile attacca comunque
+		else if (areLegalCoordinates(x,y) && !zolle[y][x].isEmpty() && creazione.cosaCreare instanceof Consumabili ) {
+			
+			
+				//Se non c'è spazio per il consumabile, questi comunque attacca, ma senza aspettare. Sarebbe tutto più logico con le animazioni
+				creazione.cosaCreare.faiRobe( creazione.cosaCreare.getTempoRichiesto(), this, new Posizione2D(x,y) );
+			
+		}
+		}
+		else if(creazione.cosaCreare instanceof Pallino){
+			
+			if(pallini[y][x]==null) //Quando la classe Pallino sarà a posto, pallini[y][x]==NessunEssere.getInstance()
+				pallini[y][x] = (Pallino) creazione.cosaCreare;
+			
+		}
+			
+		else esaudisciRichiesta( creazione.inCasoDiFallimento );
+
+	}
+		
 	
 	/**
 	 * 
@@ -157,113 +256,23 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 	 * @param zolle
 	 * @param pallini
 	 */
-	
-	private void esaudisciRichiesta( Azione azioneGenerica){
-		
-			
-		
+	/*
+	 * Per implementare i minigiochi, è più facile sovrascrivere questa funzione che le subordinate rispettive
+	 */
+	protected void esaudisciRichiesta( Azione azioneGenerica){
 			
 			if( azioneGenerica instanceof NessunAzione){} // non fare nulla
 			
 			else if(azioneGenerica instanceof Attacco){
-				
-				Attacco attacco = (Attacco) azioneGenerica;
-				
-				int x = (int) attacco.doveAttaccare.getX();
-				int y = (int) attacco.doveAttaccare.getY();
-				
-				if( areLegalCoordinates(x,y) && zolle[y][x].getContainedBeing().getTipoEssere()==attacco.chiAttaccare) {
-					
-					zolle[y][x].getContainedBeing().prendiDanno( attacco.danno.doubleValue() );
-					
-					if(zolle[y][x].getContainedBeing().isDead() ) {
-
-						zolle[y][x].getContainedBeing().eseguireAllaMorte();
-						eraseSquare( zolle[x][y]); 
-						
-						}
-					
-					}
-				else esaudisciRichiesta( azioneGenerica.inCasoDiFallimento );
+				esaurisciAttacco( (Attacco) azioneGenerica );
 			}
-			//Dovrebbero avverarsi situazioni particolari in cui lo spostamento sia in diagonale, ma supponendo uno spostamento solo in orizzontale o in verticale, e implementando solo quello in orizzontale, ulteriori aggiunte mi paiono eccessive
+			
 			else if(azioneGenerica instanceof Movimento){
-			
-				Movimento movimento = (Movimento) azioneGenerica;
-
-				int x = (int) movimento.doveSpostarsi.getX();
-				int y = (int) movimento.doveSpostarsi.getY();
-				IEssere chiSiMuove = movimento.chiSiMuove;
-				if( ! ( chiSiMuove instanceof Pallino ) ){
-					
-					if( areLegalCoordinates(x,y) && zolle[y][x].canContain( chiSiMuove) ){
-						
-					zolle[y][x].setBeing( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()].getContainedBeing() );
-					eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] );
-				    System.out.println("Zombie arrivato in posizione" + x + " " + y);
-				}
-								
-				//TODO debug
-				else if( movimento.chiSiMuove instanceof Zombi && movimento.doveSpostarsi.getX()<0 ){ //uno zombie arriva in fondo e si mangia un tosaerba
-					System.out.println("Zombie arrivato in fondo");
-					if( !tosaerbaMangiato[(int) movimento.doveSpostarsi.getY()] ) 
-						tosaerbaMangiato[(int) movimento.doveSpostarsi.getY()]=true; //Gnam
-					else perso = true; //Tosaerba già mangiato
-			
-					eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] ); //Lo zombie esce di scena
-					
-				}
-				else esaudisciRichiesta( azioneGenerica.inCasoDiFallimento );
-
-			}
-				
-				else if(  chiSiMuove instanceof Pallino)  { //Un pallino si sta muovendo
-					
-					if( ! (zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()].getContainedBeing() 
-							instanceof Zombi )){//Se non c'è uno zombie il pallino va avanti
-						
-						pallini[y][x] =  pallini[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()];
-						pallini[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] = null; //TODO mettere NessunEssere.getInstance() quando la classe pallino sarà a posto
-						
-					}
-					else  esaudisciRichiesta( azioneGenerica.inCasoDiFallimento ); //Il pallino attacca lo zombie (?)
-					
-				}
-			
-				
-				
+				esaurisciMovimento((Movimento) azioneGenerica);	
 			}
 			
 			else if(azioneGenerica instanceof Creazione){
-			
-				Creazione creazione = (Creazione) azioneGenerica;
-				
-				int x = (int) creazione.doveCreare.getX();
-				int y = (int) creazione.doveCreare.getY();
-				if ( ! (creazione.cosaCreare instanceof Pallino) ){
-				if( areLegalCoordinates(x,y) && zolle[y][x].isEmpty() ){
-				
-					zolle[y][x].setBeing( (IEssere) creazione.cosaCreare) ;
-				
-					}
-				//ma se è un pallino o un consumabile attacca comunque
-				else if (areLegalCoordinates(x,y) && !zolle[y][x].isEmpty() && creazione.cosaCreare instanceof Consumabili ) {
-					
-					
-						//Se non c'è spazio per il consumabile, questi comunque attacca, ma senza aspettare. Sarebbe tutto più logico con le animazioni
-						creazione.cosaCreare.faiRobe( creazione.cosaCreare.getTempoRichiesto(), this, new Posizione2D(x,y) );
-					
-				}
-				}
-				else if(creazione.cosaCreare instanceof Pallino){
-					
-					if(pallini[y][x]==null) //Quando la classe Pallino sarà a posto, pallini[y][x]==NessunEssere.getInstance()
-						pallini[y][x] = (Pallino) creazione.cosaCreare;
-					
-				}
-					
-				else esaudisciRichiesta( azioneGenerica.inCasoDiFallimento );
-
+				esaurisciCreazione((Creazione) azioneGenerica);
 			}
 		
 			
@@ -365,10 +374,10 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			int turn_time = end_turn_time - start_turn_time; 
 			
 			try {
-				if(Utility.TICK-turn_time>0) 
-					Thread.sleep(Utility.TICK-turn_time);
+				if(Utility.TICK-turn_time>0) //se non sono in ritardo
+					Thread.sleep(Utility.TICK-turn_time); //mi fermo per un tick, se non c'ho messo niente a eseguire. altrimenti mi fermo un po' di meno
 				else ; //Siamo in ritardo, passiamo oltre
-				time_since_start+=Utility.TICK;
+				time_since_start+=Utility.TICK;//C'abbiamo messo un tick, idealmente. Fare finta di niente nel remoto caso contrario mi sembra il miglior modo di garantire il buon gameplay
 				
 			} catch (InterruptedException e) {
 

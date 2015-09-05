@@ -12,7 +12,6 @@ public class NessunImmagine extends BufferedImage {
 	private static final NessunImmagine nessunImmagine = new NessunImmagine(); //pattern Singleton
 	
 	public static NessunImmagine getInstance(){
-	
 		return nessunImmagine;
 		
 	}
@@ -26,5 +25,6 @@ public class NessunImmagine extends BufferedImage {
 		return "no image to display"; //solo per debug => solo in inglese
 		
 	}
+	
 	
 }

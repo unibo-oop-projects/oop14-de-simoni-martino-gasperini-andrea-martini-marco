@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 Inizio_dati_utente
+=======
+>>>>>>> refs/remotes/default/master
 Nome: debug
 Livello: Livello_1
 Piante_sbloccate: Girasole Bucaneve AndreaGasperiniVersionePianta fine_piante

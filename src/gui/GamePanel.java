@@ -2,6 +2,7 @@ package gui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.GridLayout;
@@ -54,51 +55,61 @@ public class GamePanel extends JPanel {
 	private final JPanel griglia;
 	private final String shovelMessage;
 	private final InsertionPanelController<Azione, ? extends GamePanel> controller;
-	private Vector<BufferedImage> immagini = new Vector<>(); 
-	//private final Vector<BufferedImage> immaginiDelTerreno;
+	//private final Vector<BufferedImage> immaginiDelTerreno; //TODO
+	private final Vector<JLabel> immaginiInGriglia; 
 	
-	private void setImmagini(Vector<BufferedImage> nuoveImmagini){
-		
-		immagini = nuoveImmagini;
-		
+	
+	  
+	private void removeImagesFromGrid(){
+	
+		for(JLabel l : immaginiInGriglia) {
+			griglia.remove(l);
+		}
+
+		immaginiInGriglia.removeAllElements();
 	}
-	
 	
 	//TODO in questa versione primitiva, c'è solo erba e l'erba è tutta di un colore. In una versione migliore, le immagini dei terreni viene passata in un vector al costruttore del pannello 
-	private void colorGrid(final JPanel gridLayoutPanel, Integer rows, Integer cols ){
+	private void colorGrid( final Vector<BufferedImage> nuoveImmagini, final Integer rows, final Integer cols ){
 		
-		gridLayoutPanel.removeAll();
+	    removeImagesFromGrid();
+	    		
+	    for (int i=0;i<nuoveImmagini.size();i++){
 		
-		int i=0,j=0;
-		for (i=0;i<immagini.size();i++){
-		
-				BufferedImage essere = immagini.get( i );
-				
-				JLabel l;
-				
-				if(essere == gui.NessunImmagine.getInstance() ){ //mi sento più al sicuro senza null in giro..
-					l=new JLabel( new ImageIcon( Utility.erba) ); 
+				final BufferedImage immagineDaInserire = nuoveImmagini.get( i );
+				final JLabel immagineConSfondo;
+
+				if( Utility.isAValidImage( immagineDaInserire ) ){ 
+					immagineConSfondo=new JLabel( new ImageIcon( Utility.erba) ); 
 				}else{
-					l=new JLabel( new ImageIcon ( Utility.mergeImage( Utility.erba,essere ) ) ) ;
+					immagineConSfondo=new JLabel( new ImageIcon ( Utility.mergeImage( Utility.erba,immagineDaInserire ) ) ) ;
 				}
-				
-				gridLayoutPanel.add(l,i);
+
+				griglia.add(immagineConSfondo);
+				immaginiInGriglia.add(immagineConSfondo );
+			
 			}
 
+	    griglia.revalidate();
+	    griglia.repaint();
+	    
+		
 	}
+	
 	/**
 	 * Update del pannello di gioco.
 	 * @param nuoveImmagini Nuove immagini degli esseri da visualizzare
 	 * @param soli Soli spendibili da visualizzare
 	 */
-	public void updatePiante (Vector<BufferedImage> nuoveImmagini, int soli){
-	
+	public void updatePiante (final Vector<BufferedImage> nuoveImmagini,final Integer soli){
+	//TODO la variabile soli non viene utilizzata ancora
 		super.update(this.getGraphics());
 		this.setSize(getPreferredSize());
 
-		setImmagini(nuoveImmagini);
-		colorGrid(griglia,ROWS,COLS);
+		colorGrid(nuoveImmagini, ROWS,COLS);
 
+		this.revalidate();
+		this.repaint();
 		
 	}
 	
@@ -112,7 +123,7 @@ public class GamePanel extends JPanel {
 		ROWS = _rows;
 		suns = soliIniziali;
 		plantButtons = _plantButtons;
-	    immagini = new Vector<>(ROWS*COLS); 
+	    immaginiInGriglia = new Vector<>(ROWS*COLS); 
 
 	    this.setLayout(new BorderLayout() );
 		//Inizializzo il pannello in alto. Per chiarimenti, guardare una schermata del gioco originale
@@ -154,13 +165,14 @@ public class GamePanel extends JPanel {
 		this.add(pannelloInAlto,BorderLayout.NORTH);		
 		
 		//Griglia di sotto da aggiungere a BorderLayout.CENTER. Poi basta, si va avanti cogli actionListener
-		griglia = new JPanel( new GridLayout(ROWS,COLS));
-		colorGrid(griglia,ROWS,COLS);
+		griglia = new JPanel( new GridLayout(ROWS,COLS) );
+	//	colorGrid(ROWS,COLS);
 		
 		this.add(griglia, BorderLayout.CENTER);
 
 		/*
-		 * Ora sembrerà che stia violentando il pattern mvc mettendo un pizzico di logica nella view:
+		 * Ora sembrerà che stia violentando il pattern mvc mettendo un pizzico di logica nella view, ma non è così:
+		 * 
          *  se viene cliccato un bottone, notifica il controller (già implementato)
 		 * 	se viene cliccata la griglia, notifica il controller
 		 *  non fare nulla altrimenti.
@@ -200,7 +212,7 @@ public class GamePanel extends JPanel {
 		 
 		 this.setVisible(true);
 		 super.update(this.getGraphics());
-		 
+		
 	}
 	
 	
