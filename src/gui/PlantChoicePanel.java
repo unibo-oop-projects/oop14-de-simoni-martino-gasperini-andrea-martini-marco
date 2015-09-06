@@ -48,7 +48,7 @@ public class PlantChoicePanel extends JPanel {
 		
 		private final BufferedImage background;
 		private int iChosenPlant = 0;
-		private int maxPlant; //aumenta solo la leggibilità
+		private int maxPlant; 
 		private Vector<PlantButton> chosenButtons = new Vector<>();
 		private Vector<PlantButton> choosableButtonsVector = new Vector<>();
 		//GUI
@@ -63,7 +63,9 @@ public class PlantChoicePanel extends JPanel {
 		
 		private void setButtonsInPanel( Vector<PlantButton> buttonsToAdd, JPanel panel, int maxButtons){ //Tecnicamente dovrebbe essere solo per il pannello di sopra, ma ancora ogni pianta non ha una sua localizzazione precisa, quindi si usa anche per il pannello di sotto.
 			
+			
 			panel.removeAll();
+			
 			
 			int i=0;
 			for(PlantButton p: buttonsToAdd){
@@ -100,7 +102,7 @@ public class PlantChoicePanel extends JPanel {
 	 //In realtà maxPlant dovrebbe passarlo il MasterController attraverso il PanelController, ma per questo progetto non ha senso. Non dovrebbe essere un algoritmo complicato.
 		public PlantChoicePanel(final String _game, final HashSet<PlantButton> buttons, final BufferedImage _background,
 				final PanelController<PlantChoicePanel> _controller, final int _maxPlant, final Dimension maxSize){
-			
+
 			//Inizializzazione campi
 			controller =  _controller;
 			gameMessage = _game;
@@ -204,11 +206,11 @@ public class PlantChoicePanel extends JPanel {
 			return iChosenPlant;
 		}
 		
-		public PlantButton[] getChosenPlants(){
+		public Vector<PlantButton> getChosenPlants(){
 			
-			PlantButton[] toBeReturned = chosenButtons.toArray(new PlantButton[chosenButtons.size()]);
+			//PlantButton[] toBeReturned = chosenButtons.toArray(new PlantButton[chosenButtons.size()]);
 			
-			return toBeReturned;
+			return chosenButtons;
 			
 		}
 		

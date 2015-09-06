@@ -69,4 +69,13 @@ public final class Utility {
 			return s.replace("_", " "); 
 			
 		}
+		
+		public static void Delay(Long ms){
+
+		       Long dietime = System.currentTimeMillis()+ms;
+		       while(System.currentTimeMillis()<dietime){
+		           //do nothing
+		       }
+		   }
+		
 }

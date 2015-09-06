@@ -47,20 +47,7 @@ public class MenuPanel extends JPanel {
 	private final String exitMessage;
 	//Controller
 	private final PanelController<MenuPanel> controller;
-	
-public void update(final Graphics j){
-		
-		dati = new JLabel(Utility.name + ": " + g.nome + "  " 
-							  + Utility.money + ": " + g.soldi);
-		
 
-		dati.setHorizontalAlignment(this.getWidth()/2);
-		
-		this.add(dati,BorderLayout.CENTER);
-		
-		super.update(j);
-		
-	}
 	
 /**
  * 
@@ -74,7 +61,7 @@ public void update(final Graphics j){
 	    super.paintComponent(g);
 	    
 	    g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
-
+	    
  	}
 
 	public MenuPanel(final String _game, final String _options, final String _userChoice, final String _exit,
@@ -124,7 +111,15 @@ public void update(final Graphics j){
 			   this.controller.notifyController( exitMessage );
 		});
 		
-	
+		dati = new JLabel(Utility.name + ": " + g.nome + "  " 
+				  + Utility.money + ": " + g.soldi);
+
+
+dati.setHorizontalAlignment(this.getWidth()/2);
+
+this.add(dati,BorderLayout.CENTER);
+
+		
 	}
 	
 }

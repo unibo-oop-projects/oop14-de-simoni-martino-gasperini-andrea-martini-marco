@@ -80,7 +80,7 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 	public void run() {
 
 		this.controlledPanel.setVisible(true);
-
+		int i=0;
 	}
 	
 }

@@ -236,7 +236,7 @@ public class UserDataManager extends FileManager{
 		 * @param g Dati del giocatore da salvare.
 		 */
 	
-	public void salvaGiocatore( final Giocatore g ) {
+	public void aggiornaDatiGiocatore( final Giocatore g ) {
 		
 		this.cancellaDatiGiocatore( g.nome );
 		this.appendiDatiGiocatore( g );

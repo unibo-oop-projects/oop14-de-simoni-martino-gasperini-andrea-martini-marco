@@ -46,9 +46,12 @@ public abstract class MyFrame extends JFrame {
 		final int sw = (int) screen.getWidth();
 		final int sh = (int) screen.getHeight();
 		setSize(sw / Utility.orizontalRazioWhenNotFullScreen , sh / Utility.verticalRazioWhenNotFullScreen);
+		setMinimumSize( new Dimension(
+				sw / Utility.orizontalRazioWhenNotFullScreen , sh / Utility.verticalRazioWhenNotFullScreen));
+		if(Utility.FULLSCREEN) 
+			this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
 			
-		if(Utility.FULLSCREEN) this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
-			
+
 		setIconImage( icon );
 		
 
@@ -60,7 +63,7 @@ public abstract class MyFrame extends JFrame {
 		this.remove(inUso);
 		this.inUso = newPanel;
 		this.add(newPanel);
-		
+		newPanel.setSize( this.getContentPane().getSize() );
 		setContentPane(newPanel);
 		getContentPane().setVisible(visible);
 		

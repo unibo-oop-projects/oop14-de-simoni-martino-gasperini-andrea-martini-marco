@@ -3,6 +3,7 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.EventQueue;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.GridLayout;
@@ -48,16 +49,16 @@ public class GamePanel extends JPanel {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private final PlantButton[] plantButtons;
+	private final Vector<PlantButton> plantButtons;
 	private int suns = 0;
 	private final Integer COLS;
 	private final Integer ROWS;
 	private final JPanel griglia;
+	private final JPanel pannelloInAlto;
 	private final String shovelMessage;
 	private final InsertionPanelController<Azione, ? extends GamePanel> controller;
 	//private final Vector<BufferedImage> immaginiDelTerreno; //TODO
 	private final Vector<JLabel> immaginiInGriglia; 
-	
 	
 	  
 	private void removeImagesFromGrid(){
@@ -71,18 +72,18 @@ public class GamePanel extends JPanel {
 	
 	//TODO in questa versione primitiva, c'è solo erba e l'erba è tutta di un colore. In una versione migliore, le immagini dei terreni viene passata in un vector al costruttore del pannello 
 	private void colorGrid( final Vector<BufferedImage> nuoveImmagini, final Integer rows, final Integer cols ){
-		
-	    removeImagesFromGrid();
-	    		
-	    for (int i=0;i<nuoveImmagini.size();i++){
-		
+	   
+		removeImagesFromGrid();
+
+		for (int i=0;i<nuoveImmagini.size();i++){
+				
 				final BufferedImage immagineDaInserire = nuoveImmagini.get( i );
 				final JLabel immagineConSfondo;
 
-				if( Utility.isAValidImage( immagineDaInserire ) ){ 
+				if( !Utility.isAValidImage( immagineDaInserire ) ){ 
 					immagineConSfondo=new JLabel( new ImageIcon( Utility.erba) ); 
 				}else{
-					immagineConSfondo=new JLabel( new ImageIcon ( Utility.mergeImage( Utility.erba,immagineDaInserire ) ) ) ;
+					immagineConSfondo=new JLabel( new ImageIcon ( Utility.mergeImage(Utility.erba, immagineDaInserire ) ) ) ;
 				}
 
 				griglia.add(immagineConSfondo);
@@ -90,10 +91,9 @@ public class GamePanel extends JPanel {
 			
 			}
 
-	    griglia.revalidate();
-	    griglia.repaint();
-	    
-		
+	        	griglia.validate();
+	    	    griglia.repaint();
+	    	    
 	}
 	
 	/**
@@ -104,17 +104,14 @@ public class GamePanel extends JPanel {
 	public void updatePiante (final Vector<BufferedImage> nuoveImmagini,final Integer soli){
 	//TODO la variabile soli non viene utilizzata ancora
 		super.update(this.getGraphics());
-		this.setSize(getPreferredSize());
-
-		colorGrid(nuoveImmagini, ROWS,COLS);
-
-		this.revalidate();
-		this.repaint();
 		
+		
+		colorGrid(nuoveImmagini, ROWS,COLS);
+	
 	}
 	
 	
-	public GamePanel ( final PlantButton[] _plantButtons, int _cols, int _rows,
+	public GamePanel ( final Vector<PlantButton> _plantButtons, int _cols, int _rows,
 			final InsertionPanelController<Azione, ? extends GamePanel> _controller, final String _shovelMessage, int soliIniziali) {
 		
 		shovelMessage = _shovelMessage;
@@ -125,61 +122,52 @@ public class GamePanel extends JPanel {
 		plantButtons = _plantButtons;
 	    immaginiInGriglia = new Vector<>(ROWS*COLS); 
 
-	    this.setLayout(new BorderLayout() );
+	    this.setLayout(new GridLayout(2,1) );
 		//Inizializzo il pannello in alto. Per chiarimenti, guardare una schermata del gioco originale
-		JPanel pannelloInAlto = new JPanel( new FlowLayout() ); 
+		pannelloInAlto = new JPanel( ); 
+		int things=plantButtons.size()+1+1; //Nel pannello in altoci stanno nell'ordine: il sole, i bottoni delle piante, e il bottone della pala 
+		pannelloInAlto.setLayout(new GridLayout(1,things));
 			//Inizializzo il robo dei soli
-		JLabel picLabel = new JLabel(Integer.toString(suns), 
-				new ImageIcon(Utility.sole),JLabel.HORIZONTAL); //riga presa da http://stackoverflow.com/questions/299495/how-to-add-an-image-to-a-jpanel
-		pannelloInAlto.add(picLabel);
+		JLabel sunLabel = new JLabel(Integer.toString(suns), 
+				new ImageIcon(Utility.sole),JLabel.HORIZONTAL); 
+		pannelloInAlto.add(sunLabel);
 		
 			//Inizializzo i bottoni delle piante
-		int i=1;
-		int things=plantButtons.length+1+1; //Nel pannello ci stanno nell'ordine: il sole, i bottoni delle piante, e il bottone della pala 
 		for(PlantButton p: plantButtons){
 		
 			p.addActionListener(
 					e-> {
 						this.controller.notifyController(p.getID());
 					});
-			
-			p.setBounds(i*pannelloInAlto.getWidth()/things, 0, 
-				pannelloInAlto.getWidth()/things, pannelloInAlto.getHeight());
+			p.setEnabled(true);
 			pannelloInAlto.add(p);
-			i++;
 		}
 			//Inizializzo il bottone della pala
 		JButton pala = new JButton();
 		pala.setIcon( new ImageIcon( Utility.pala) );
-		pala.setVerticalAlignment(SwingConstants.BOTTOM);
 		pala.setBackground(Color.orange);
 		
 		pala.addActionListener(
 				e-> {
 					
-					this.controller.notifyController( shovelMessage);
+					this.controller.notifyController( shovelMessage );
 				});
 		
 		pannelloInAlto.add(pala);
 			//Add del pannello
-		this.add(pannelloInAlto,BorderLayout.NORTH);		
+	    add(pannelloInAlto);		
 		
 		//Griglia di sotto da aggiungere a BorderLayout.CENTER. Poi basta, si va avanti cogli actionListener
 		griglia = new JPanel( new GridLayout(ROWS,COLS) );
-	//	colorGrid(ROWS,COLS);
 		
-		this.add(griglia, BorderLayout.CENTER);
+		add(griglia);
 
 		/*
-		 * Ora sembrerà che stia violentando il pattern mvc mettendo un pizzico di logica nella view, ma non è così:
-		 * 
-         *  se viene cliccato un bottone, notifica il controller (già implementato)
+
+         *  se viene cliccato un bottone, notifica il controller (implementato altrove)
 		 * 	se viene cliccata la griglia, notifica il controller
-		 *  non fare nulla altrimenti.
 		 *  
-		 *  Per capire che è stata la griglia ad essere cliccata, devo mettere dei controlli. Questo non danneggia per davvero
-		 *  il pattern mvc, si rende solo la griglia un sistema di input più intelligente come lo sono i bottoni.
-		 * 
+		 *
 		 */
 		
 		//Notifica il controller se viene cliccata la griglia
@@ -204,14 +192,9 @@ public class GamePanel extends JPanel {
 		        }
 		     }
 		  });
-		 
-		 griglia.setOpaque(false);
-		 griglia.setVisible(true);
-		 pannelloInAlto.setOpaque(false);
-		 pannelloInAlto.setVisible(true);
-		 
 		 this.setVisible(true);
 		 super.update(this.getGraphics());
+		 setSize(getPreferredSize());
 		
 	}
 	

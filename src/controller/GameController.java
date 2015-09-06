@@ -1,5 +1,6 @@
 package controller;
 
+import java.awt.EventQueue;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Vector;
@@ -38,6 +39,8 @@ import gui.PlantButton;
 @SuppressWarnings("unused")
 public class GameController extends InsertionPanelController<Azione,GamePanel>{
 
+	
+	
 	private final HashMap<String,Livello> livelli; 
 	private final Integer COLS = 9; //Per adesso impostato a valori di default. In una versione più sofisticata del gioco, il valore è specificato nel livello, e non è final
 	private final Integer ROWS = 5; //Per adesso impostato a valori di default. In una versione più sofisticata del gioco, il valore è specificato nel livello, e non è final
@@ -54,12 +57,12 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 	private boolean perso = false;
 	private boolean vinto = false;
 	
-	private PlantButton[] plantButtons;
+	private Vector<PlantButton> plantButtons;
 	private int soli= Utility.SOLI_A_INIZIO_LIVELLO;
 	
 	private int zombieRimasti;
 	
-	public GameController(final String filePathDatiLivelli, final PlantButton[] _plantButtons,
+	public GameController(final String filePathDatiLivelli, final Vector<PlantButton> _plantButtons,
 			final MasterPanelController _master, final Giocatore _g, final String _panelID){
 		
 		livelli = new LevelReader(filePathDatiLivelli).leggiDatiLivelli(); 
@@ -72,7 +75,13 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 	
 		this.panelID = _panelID;
 		
-		controlledPanel = new GamePanel( plantButtons, COLS,ROWS, this, shovel, soli);
+		
+
+		        	 controlledPanel = new GamePanel( plantButtons, COLS,ROWS,
+		        			this, shovel, soli);
+
+
+		
 
 	}
 	
@@ -182,12 +191,11 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 				
 			zolle[y][x].setBeing( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()].getContainedBeing() );
 			eraseSquare( zolle[(int) movimento.posizioneDiChiSiMuove.getY()][(int) movimento.posizioneDiChiSiMuove.getX()] );
-		    System.out.println("Zombie arrivato in posizione" + x + " " + y);
-		}
-						
+		   
+			}			
 		//TODO debug
-		else if( movimento.chiSiMuove instanceof Zombi && movimento.doveSpostarsi.getX()<0 ){ //uno zombie arriva in fondo e si mangia un tosaerba
-			System.out.println("Zombie arrivato in fondo");
+		else if( movimento.chiSiMuove instanceof Zombi && x<0 ){ //uno zombie arriva in fondo e si mangia un tosaerba
+
 			if( !tosaerbaMangiato[(int) movimento.doveSpostarsi.getY()] ) 
 				tosaerbaMangiato[(int) movimento.doveSpostarsi.getY()]=true; //Gnam
 			else perso = true; //Tosaerba già mangiato
@@ -336,12 +344,9 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			int start_turn_time = (int) System.currentTimeMillis();
 			boolean zombieNonAggiunto;
 			immagini = new Vector<>();
-			int i =0;
 			for(int y=0;y<ROWS;y++)
 				for(int x=0;x<COLS;x++){
 					zolle[y][x].getContainedBeing().faiRobe(Utility.TICK, this, new Posizione2D(x,y) );
-					immagini.add(i, zolle[y][x].getContainedBeing().getImg() );	
-				    i++;
 				}
 					
 			
@@ -353,7 +358,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 						@SuppressWarnings("unchecked")
 						Class<? extends Zombi> nuovoZombie = (Class<? extends Zombi>) Class.forName("esseri."+livello.zombie.get(0).nomeZombie);
 						zolle[livello.zombie.get(0).laneId-1][COLS-1].setBeing( (Zombi) nuovoZombie.newInstance() );
-						
+
 					} catch (Exception e) {
 						e.printStackTrace();
 					} 
@@ -366,25 +371,30 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			
 			}while(!zombieNonAggiunto);
 			
+			
+			
 			esaudisciRichieste();
 			//Aggiorno la GUI
+			int i =0;
+			for(int y=0;y<ROWS;y++)
+				for(int x=0;x<COLS;x++){
+					immagini.add(i, zolle[y][x].getContainedBeing().getImg() );	
+				    i++;
+				}
 			this.controlledPanel.updatePiante(immagini, this.soli);
 			
 			int end_turn_time = (int) System.currentTimeMillis();
 			int turn_time = end_turn_time - start_turn_time; 
 			
-			try {
-				if(Utility.TICK-turn_time>0) //se non sono in ritardo
-					Thread.sleep(Utility.TICK-turn_time); //mi fermo per un tick, se non c'ho messo niente a eseguire. altrimenti mi fermo un po' di meno
-				else ; //Siamo in ritardo, passiamo oltre
-				time_since_start+=Utility.TICK;//C'abbiamo messo un tick, idealmente. Fare finta di niente nel remoto caso contrario mi sembra il miglior modo di garantire il buon gameplay
-				
-			} catch (InterruptedException e) {
+			if(Utility.TICK-turn_time>0){ //se non sono in ritardo
+			 //mi fermo per un tick, se non c'ho messo niente a eseguire. altrimenti mi fermo un po' di meno
 
-				//NON HO IDEA DEL PERCHè E DEL COME IL THREAD DOVREBBE ESSERE INTERROTTO. CHIUSURA DEL PROGRAMMA? BOH, ALLORA NON BISOGNERENNE SALVARE Né NIENTE
-	
-				e.printStackTrace();
-			}
+			   Utility.Delay( Utility.TICK.longValue()-turn_time);
+				
+			    
+			}else ; //Siamo in ritardo, passiamo oltre
+			
+			time_since_start+=Utility.TICK;//C'abbiamo messo un tick, idealmente. Facciamo finta di niente nel remoto caso contrario mi sembra il miglior modo di garantire il buon gameplay
 		}
 
 		updatePlayerData(g);

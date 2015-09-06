@@ -8,6 +8,7 @@ import gui.PlantButton;
 import gui.Utility;
 
 import java.awt.EventQueue;
+import java.util.Vector;
 
 
 /**
@@ -127,7 +128,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 		
 			else if ( (String) args == exitMessage) { 
 				
-				dataManager.salvaGiocatore(g); //Dovrebbe davvero stare qui? Il dataManager deve stare nella classe di chi assegna il frame? O i controller possono inizializzare una parte del loro stato?
+				dataManager.aggiornaDatiGiocatore(g); //Dovrebbe davvero stare qui? Il dataManager deve stare nella classe di chi assegna il frame? O i controller possono inizializzare una parte del loro stato?
 				System.exit(0);
 				
 			}
@@ -147,10 +148,11 @@ public class FrameController extends MasterPanelController implements Runnable {
 			
 		} else if(msg==plantChoiceMessage){ //Siamo alla scelta delle piante, si può andare solo al gioco
 			
-			slaves.get(msg).slaveHasTerminated();// questa riga non deve essere eseguita, a differenza che nelle altre casistiche, perchè il controller di scelta piante non rimane in memoria, assieme al suo pannello
+			slaves.get(msg).slaveHasTerminated();
 			slaves.remove(msg);
 			
-			GameController game = new GameController( controller.Utility.FILE_LIVELLI, (PlantButton[]) args, this, g, trueGameMessage );
+			@SuppressWarnings("unchecked")
+			GameController game = new GameController( controller.Utility.FILE_LIVELLI, (Vector<PlantButton>) args, this, g, trueGameMessage );
 			slaves.put(trueGameMessage, game);
 			frame.setMainPanel( slaves.get(trueGameMessage).getControlledPanel(), true);
 			slaves.get(trueGameMessage).run();	

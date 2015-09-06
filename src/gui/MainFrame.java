@@ -63,7 +63,6 @@ public class MainFrame extends MyFrame {
 			  }
 			}
 			});
-
 	}
 	
 }
