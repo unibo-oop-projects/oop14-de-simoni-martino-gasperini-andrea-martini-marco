@@ -1,9 +1,14 @@
 package controller;
 
 import java.awt.EventQueue;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
+import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.Vector;
+
+import javax.swing.Timer;
 
 import esseri.Attacco;
 import esseri.Azione;
@@ -37,11 +42,10 @@ import gui.PlantButton;
  */
 
 @SuppressWarnings("unused")
-public class GameController extends InsertionPanelController<Azione,GamePanel>{
+public class GameController extends InsertionPanelController<Azione,GamePanel> implements ActionListener{
 
 	
 	
-	private final HashMap<String,Livello> livelli; 
 	private final Integer COLS = 9; //Per adesso impostato a valori di default. In una versione più sofisticata del gioco, il valore è specificato nel livello, e non è final
 	private final Integer ROWS = 5; //Per adesso impostato a valori di default. In una versione più sofisticata del gioco, il valore è specificato nel livello, e non è final
 	private final String shovel= "shovelMessage";
@@ -49,6 +53,8 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 	private final Giocatore g;
 	private final Quadratino[][] zolle = new Quadratino[ROWS][COLS];
 	private final Pallino[][] pallini = new Pallino[ROWS][COLS];
+	private final Livello livello;
+	private Timer timer;
 	
 	private String actionType;
 	private String pianta;
@@ -61,25 +67,25 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 	private int soli= Utility.SOLI_A_INIZIO_LIVELLO;
 	
 	private int zombieRimasti;
+	private int time_since_start=0;
 	
 	public GameController(final String filePathDatiLivelli, final Vector<PlantButton> _plantButtons,
 			final MasterPanelController _master, final Giocatore _g, final String _panelID){
 		
-		livelli = new LevelReader(filePathDatiLivelli).leggiDatiLivelli(); 
-
+		livello = new LevelReader(filePathDatiLivelli).leggiDatiLivelli().get(_g.livello); 
+		
 		plantButtons = _plantButtons;
 
 		master = _master;
 		
 		g = _g;
-	
+		
 		this.panelID = _panelID;
-		
-		
+		InsertionPanelController<Azione,?extends GamePanel> c = this;
 
-		        	 controlledPanel = new GamePanel( plantButtons, COLS,ROWS,
-		        			this, shovel, soli);
-
+		
+	    controlledPanel = new GamePanel( plantButtons, COLS,ROWS,
+				        			c, shovel, soli);
 
 		
 
@@ -304,12 +310,10 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 	@Override
 	public void run() {
 
-		//if(this.controlledPanel==null) 		controlledPanel = new GamePanel( plantButtons, COLS,ROWS, this, shovel);
 
 			
 		this.controlledPanel.setVisible(true);
 
-		Vector<BufferedImage> immagini = new Vector<>(COLS*ROWS);
 
 		for(int i=0;i<ROWS;i++)
 			for(int j=0;j<COLS;j++){
@@ -317,9 +321,39 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 				zolle[i][j].setBeing( NessunEssere.getInstance() );
 				
 			}
-		Livello livello =  livelli.get(g.livello);
 		zombieRimasti = livello.numero_zombie;
 		
+	    timer = new Timer(Utility.TICK,this);
+		timer.setRepeats(true);
+		timer.start();
+	}
+
+	protected void eraseSquare( Quadratino q ){
+		
+		if( q.getContainedBeing().isDead() && q.getContainedBeing() instanceof Zombi) zombieRimasti--; 
+		if(zombieRimasti<=0 && !perso) vinto=true;
+		q.makeEmpty();
+		
+	}
+	
+	
+	protected boolean areLegalCoordinates(int x, int y){
+		
+		return y<ROWS && y>=0 && x<COLS && x>=0;
+	}
+	
+	private void updatePlayerData(Giocatore g){
+		
+		//TODO cambiare il livello, mettere piante disponibili in più se bisogna..
+		//Metodo vuoto per questa implementazione con un solo livello.
+
+	}
+
+	@Override
+	public void actionPerformed(ActionEvent arg0) {
+		// TODO Auto-generated method stub
+		Vector<BufferedImage> immagini = new Vector<>(COLS*ROWS);
+
 		/*
 		 * Per ogni partita:
 		 * All'inizio:
@@ -336,10 +370,10 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 		 */
 		
 		
-		int time_since_start=0;
+	//	int time_since_start=0;
 		
 		
-		while( !vinto && !perso ){
+		if( !vinto && !perso ){
 
 			int start_turn_time = (int) System.currentTimeMillis();
 			boolean zombieNonAggiunto;
@@ -388,7 +422,7 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			
 			if(Utility.TICK-turn_time>0){ //se non sono in ritardo
 			 //mi fermo per un tick, se non c'ho messo niente a eseguire. altrimenti mi fermo un po' di meno
-
+				//TODO impalla la GUI
 			   Utility.Delay( Utility.TICK.longValue()-turn_time);
 				
 			    
@@ -396,31 +430,14 @@ public class GameController extends InsertionPanelController<Azione,GamePanel>{
 			
 			time_since_start+=Utility.TICK;//C'abbiamo messo un tick, idealmente. Facciamo finta di niente nel remoto caso contrario mi sembra il miglior modo di garantire il buon gameplay
 		}
-
+		else{
+		timer.setRepeats(false);
+		timer.stop();
 		updatePlayerData(g);
 		vinto = !perso; //Questo protegge il codice nel caso particolare in cui L'ULTIMO ZOMBIE arriva in fondo a tosaerba già mangiato, quindi il programma segna sia che si è vinto che si è perso. Il codice è protetto anche in altri modi.
 		this.master.notifyMaster(this.panelID, vinto );
-	}
-
-	protected void eraseSquare( Quadratino q ){
 		
-		if( q.getContainedBeing().isDead() && q.getContainedBeing() instanceof Zombi) zombieRimasti--; 
-		if(zombieRimasti<=0 && !perso) vinto=true;
-		q.makeEmpty();
-		
-	}
-	
-	
-	protected boolean areLegalCoordinates(int x, int y){
-		
-		return y<ROWS && y>=0 && x<COLS && x>=0;
-	}
-	
-	private void updatePlayerData(Giocatore g){
-		
-		//TODO cambiare il livello, mettere piante disponibili in più se bisogna..
-		//Metodo vuoto per questa implementazione con un solo livello.
-
+		}
 	}
 	
 }

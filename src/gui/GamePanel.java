@@ -91,7 +91,7 @@ public class GamePanel extends JPanel {
 			
 			}
 
-	        	griglia.validate();
+	        	griglia.revalidate();
 	    	    griglia.repaint();
 	    	    
 	}
@@ -103,7 +103,7 @@ public class GamePanel extends JPanel {
 	 */
 	public void updatePiante (final Vector<BufferedImage> nuoveImmagini,final Integer soli){
 	//TODO la variabile soli non viene utilizzata ancora
-		super.update(this.getGraphics());
+		//super.update(this.getGraphics());
 		
 		
 		colorGrid(nuoveImmagini, ROWS,COLS);
@@ -177,12 +177,16 @@ public class GamePanel extends JPanel {
 		    	 
 		    	 
 		        Point mouse = getMousePosition();
-		       
+	        	
 		        //Se si è fuori dai limiti, non fare niente.
-		        if(mouse!= null && (mouse.x<griglia.getX() || mouse.y<griglia.getY() || mouse.x>griglia.getX()+griglia.getWidth()
-		        		|| mouse.y>griglia.getY()+griglia.getHeight() ) )
+		        if(mouse== null || mouse.x<griglia.getX() || mouse.y<griglia.getY() || mouse.x>griglia.getX()+griglia.getWidth()
+		        		|| mouse.y>griglia.getY()+griglia.getHeight() ){
 		        	return; 
-		        else {
+		        } else {
+		        	System.out.println(new String
+		        			( Integer.toString( ( mouse.x-griglia.getX() ) / (griglia.getWidth()/COLS) ).concat(" "
+		        			+ Integer.toString( ( mouse.y-griglia.getY() ) / (griglia.getHeight()/ROWS) )
+		        					) ));
 		        	
 		        	//Il codice che segue sembra complicato, ma un disegno può aiutare molto.
 		        	controller.notifyController( new String

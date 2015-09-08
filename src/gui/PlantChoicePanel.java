@@ -78,11 +78,6 @@ public class PlantChoicePanel extends JPanel {
 			
 		}
 		
-		public void update(final Graphics j){
-			
-			super.update(j);
-			
-		}
 		
 		
 	/**
@@ -155,7 +150,8 @@ public class PlantChoicePanel extends JPanel {
 						    		
 						    		this.iChosenPlant--;
 						    	}
-							update(this.getGraphics());
+							if(this.getGraphics()!=null)
+								update(this.getGraphics());
 
 							}
 
