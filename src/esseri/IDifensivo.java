@@ -11,5 +11,4 @@ package esseri;
  */
 public interface IDifensivo {
 
-	public void prendi_danno(int danno);
 }

@@ -1,6 +1,7 @@
-package fileManager;
+package file_manager;
 
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.List;
 
 import controller.Utility;
 
@@ -15,10 +16,11 @@ import controller.Utility;
  *  */
 public class Livello {
 
+	public final List<EntrataZombie> zombie = new ArrayList<>();
+	//Non final per facilitare la lettura da file
 	public String nome;
-	public final Vector<EntrataZombie> zombie = new Vector<>();
-	public Integer ricompensa_in_denaro; 
-	public Integer numero_zombie;
+	public Integer ricompensaInDenaro; 
+	public Integer numeroZombie;
 	//Tecnicamente nelle ricompense ci possono essere anche altre piante, e forse anche altre cose ma non ricordo il gioco. Mi fermo qui per non sforare ancora di più il tempo di programmazione stabilito, ma lascio una porta aperta ad altri campi.
 	
 	
@@ -28,7 +30,7 @@ public class Livello {
 	*/
 	public String toString(){
 		
-		return "Nome:\t"+ this.nome+"\tRicompensa in denaro:\t"+this.ricompensa_in_denaro+"\tZombie:\t"+ Utility.stringArrayToString(zombie.toArray(new String[0]));
+		return "Nome:\t"+ this.nome+"\tRicompensa in denaro:\t"+this.ricompensaInDenaro+"\tZombie:\t"+ Utility.stringArrayToString(zombie.toArray(new String[0]));
 		
 	}
 	

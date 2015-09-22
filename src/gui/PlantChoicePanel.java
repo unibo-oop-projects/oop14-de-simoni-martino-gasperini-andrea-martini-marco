@@ -25,22 +25,7 @@ import controller.PanelController;
  * @author Martino De Simoni 
  * 
  */
-/*
- * 
- * BUGGY BUGGY BUGGY
- * 
- * SO GIA' che questa classe è buggata. Premendo alcune combinazioni di tasti due bottoni potrebbero sovrapporsi. Questo perchè
- * nel gioco originale ogni bottone ha una sua posizione specifica nel pannello di scelta. Mentre sto scrivendo, non so se questo
- * aspetto verrà implementato. Nel caso, sarebbe davvero un attimo, anche più semplice di ora, programmare la visualizzazione dei
- * pulsanti sul pannello in basso.
- * 
- * La classe implementa il pattern mvc e compone la view.
- * La presente è una classe totalmente "stupida", che definisce la sola grafica relegando al controller quasi qualsiasi azione 
- * di logica.
- * 
- * La classe non presenta elementi riutilizzabili.
- *
- */
+
 
 public class PlantChoicePanel extends JPanel {
 
@@ -54,7 +39,7 @@ public class PlantChoicePanel extends JPanel {
 		//GUI
 		private JPanel chosenButtonsPanel = new JPanel( );
 		//Bottoni
-		private final JButton game = new JButton (Utility.play);
+		private final JButton game = new JButton (Utility.PLAY);
 		//Stringhe per notificare il controller
 		private final String gameMessage;
 		//Controller
@@ -116,7 +101,7 @@ public class PlantChoicePanel extends JPanel {
 			
 			JPanel choice = new JPanel( new GridLayout(3,1) );
 			
-			JLabel title = new JLabel( Utility.choose);
+			JLabel title = new JLabel( Utility.CHOOSE);
 		
 			JPanel choosableButtonsPanel = new JPanel( new FlowLayout()  );
 			

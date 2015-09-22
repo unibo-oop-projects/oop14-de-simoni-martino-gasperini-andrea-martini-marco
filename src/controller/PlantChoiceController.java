@@ -5,7 +5,8 @@ import java.util.HashSet;
 
 import javax.swing.ImageIcon;
 
-import fileManager.Giocatore;
+import esseri.Pianta;
+import file_manager.Giocatore;
 import gui.PlantButton;
 import gui.PlantChoicePanel;
 
@@ -40,7 +41,7 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 	 */
 	
 	public PlantChoiceController( final String _terminationString, final String _gameMessage, final Giocatore _g,
-			final MasterPanelController _master, final Dimension maxSize){
+			final AbstractMasterPanelController _master, final Dimension maxSize){
 	
 		g = _g;
 		gameMessage = _gameMessage;
@@ -52,9 +53,24 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 		HashSet<PlantButton> bottoni = new HashSet<>();
 	
 		for (String p :  g.pianteSbloccate) { //TODO Dovrebbe essere una pianta, ma le piante non sono ancora arrivate al porto di bitbucket
-			bottoni.add( new PlantButton( new ImageIcon ( gui.Utility.logo),49,p) );
+			try {
+
+				@SuppressWarnings("unchecked")
+				final Class<? extends Pianta> nuovaPianta = (Class<? extends Pianta>) Class
+						.forName("esseri." + p); 
+				final Pianta pianta = (Pianta) nuovaPianta.newInstance();
+				bottoni.add( new PlantButton( new ImageIcon ( pianta.getImg()),pianta.getSoliRichiesti(),p) );
+
+
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			
 		}
-		controlledPanel = new PlantChoicePanel(gameMessage, bottoni, gui.Utility.sfondo, this, maxPlant, maxSize );
+		bottoni.add( new PlantButton( new ImageIcon ( gui.Utility.LOGO),50,"cia"  ) );
+		bottoni.add( new PlantButton( new ImageIcon ( gui.Utility.LOGO),50,"cia"  ) );
+
+		controlledPanel = new PlantChoicePanel(gameMessage, bottoni, gui.Utility.SFONDO, this, maxPlant, maxSize );
 		
 	}
 
@@ -80,7 +96,7 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 	public void run() {
 
 		this.controlledPanel.setVisible(true);
-		int i=0;
+	
 	}
 	
 }

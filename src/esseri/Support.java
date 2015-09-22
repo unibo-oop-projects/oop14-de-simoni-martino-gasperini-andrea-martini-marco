@@ -1,28 +1,19 @@
-/**
- * 
- */
 package esseri;
 
 /**
  * @author Andrea
+ * Support è un'astrata che contiene metodi per le piante di supporto.
  *
  */ // astratta supporto che implementa i metodi delle piante di supporto del programma
 public abstract class Support extends Pianta implements ISupport {
 
-	protected double life = 0;
-	protected TipoTerreno terra;
-	static Posizione2D posizione;
 	
-	public Support(Posizione2D posizione){		
-		super(posizione);
-	}	
-
-	public double getLife(){
-		return this.life;
+	boolean hoattaccato = false;
+	
+	public Support(final String path, final Double _life, final Double _danno, 
+			final Integer _tempo_richiesto, final TipoTerreno _terreno) {
+		
+		super( path,  _life,  _danno, 
+				 _tempo_richiesto,  _terreno);
 	}
-	
-	public TipoTerreno getTerrenoAccettabile(){		
-		return this.terra;			
-	}
-	
 }

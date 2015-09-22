@@ -2,34 +2,17 @@ package esseri;
 
 /**
  * @author Andrea
+ * 
+ * Difensivo è una classe astratta che contiene metodi usabili nelle classi che la estendono (es. Noce)
  *
  *///classe astratta difensivo che implementa i metodi delle piante difensive del programma
 public abstract class Difensivo extends Pianta implements IDifensivo{
 	
-	protected double life = Utility.PIANTA_VITA_ALTA;
-	protected TipoTerreno terra;
-	static Posizione2D posizione;
-	
-	public Difensivo(Posizione2D posizione){		
-		super(posizione);
-	}	
-
-	public double getLife(){
-		return this.life;
+	public Difensivo(final String path, final Double _life, final Double _danno, 
+			final Integer _tempo_richiesto, final TipoTerreno _terreno) {
+		
+		super( path,  _life,  _danno, 
+				 _tempo_richiesto,  _terreno);
 	}
 	
-	public TipoTerreno getTerrenoAccettabile(){		
-		return this.terra;			
-	}
-	
-	public void prendiDanno(int danno){		//NEW
-		this.life -= danno;
-	}
-	@Override
-	public void prendi_danno(int danno) {
-		// TODO Auto-generated method stub
-	}	
-	
-}
-	
-
+} 

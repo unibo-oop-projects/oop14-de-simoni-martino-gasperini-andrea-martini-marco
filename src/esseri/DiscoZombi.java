@@ -3,13 +3,13 @@ package esseri;
 import javax.swing.JPanel;
 import esseri.ZombiBallerino;
 
-import controller.InsertionPanelController;
+import controller.AbstractInsertionPanelController;
 
 public class DiscoZombi extends Zombi {
 
 	
 	
-	public DiscoZombi(Posizione2D posizione, final InsertionPanelController<Azione,? extends JPanel> controller) {
+	public DiscoZombi(Posizione2D posizione, final AbstractInsertionPanelController<Azione,? extends JPanel> controller) {
 		super(posizione,controller,"disco_zombi");
 		// TODO Auto-generated constructor stub
 	}

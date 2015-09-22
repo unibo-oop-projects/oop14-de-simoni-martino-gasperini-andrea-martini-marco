@@ -17,7 +17,7 @@ import javax.swing.JPanel;
  * @author Martino De Simoni
  */
 
-public abstract class PanelController<X extends JPanel> extends SlaveController {
+public abstract class PanelController<X extends JPanel> extends AbstractSlaveController {
 
     protected X controlledPanel;
 	protected MyFrame frame;

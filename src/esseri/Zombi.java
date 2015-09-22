@@ -20,14 +20,14 @@ public abstract class Zombi extends Essere implements IZombi {
 	
 	protected TipoTerreno tipoTerreno = TipoTerreno.CORTILE;
 	
-	protected static final String cartellaImmagini = System.getProperty("user.dir")+File.separatorChar+"img"+File.separatorChar
+	protected static final String cartellaImmaginiZombi = System.getProperty("user.dir")+File.separatorChar+"img"+File.separatorChar
 			+"Zombi"+File.separatorChar; //infallibile
 	
 
 	public Zombi( final String imgName, final Double _life, final Double _danno, final Integer _tempo_richiesto, 
 			final TipoTerreno terreno){
 		
-		super( cartellaImmagini+imgName, TipoEssere.ZOMBIE, _life, _danno,  _tempo_richiesto, terreno);
+		super( cartellaImmaginiZombi+imgName, TipoEssere.ZOMBIE, _life, _danno,  _tempo_richiesto, terreno);
 	}
 		
 	

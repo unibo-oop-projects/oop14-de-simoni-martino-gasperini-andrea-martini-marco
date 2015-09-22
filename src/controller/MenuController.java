@@ -1,6 +1,6 @@
 package controller;
 
-import fileManager.Giocatore;
+import file_manager.Giocatore;
 import gui.MenuPanel;
 
 /**
@@ -45,7 +45,7 @@ public class MenuController extends PanelController<MenuPanel> {
 	 */
 	
 	public MenuController(final Giocatore _g,final String termination,final String game,final String options,
-											final String userChoice,final String exit, final MasterPanelController _master ){
+											final String userChoice,final String exit, final AbstractMasterPanelController _master ){
 		
 		g = _g;
 		gameMessage = game;
@@ -56,7 +56,7 @@ public class MenuController extends PanelController<MenuPanel> {
 		
 		master = _master;
 		
-		controlledPanel = new MenuPanel( game, options, userChoice, exit, this, g, gui.Utility.sfondo );
+		controlledPanel = new MenuPanel( game, options, userChoice, exit, this, g, gui.Utility.SFONDO );
 
 	}
 

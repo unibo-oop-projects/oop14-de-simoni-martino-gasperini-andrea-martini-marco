@@ -1,4 +1,4 @@
-package fileManager;
+package file_manager;
 
 import java.io.File;
 import java.io.FileReader;
@@ -14,12 +14,12 @@ import java.io.IOException;
  *
  */
 
-public abstract class FileManager {
+public abstract class AbstractFileManager {
 
 	final protected File file;
 	
 	
-	public FileManager(String fileName){
+	public AbstractFileManager(final String fileName){
 			
 			this.file = new File (fileName);
 		
@@ -46,14 +46,14 @@ public abstract class FileManager {
 		try {
 		    
 		      fr = new FileReader(file);
-		      char[] in = new char[ (int) file.length() ];
+		      final char[] in = new char[ (int) file.length() ];
 		      fr.read(in);
 		     
-		      String s = new String(in);
+		      final String s = new String(in);
 		      
-		      String z=s.replace('\n', ' ').replace('\r', ' ').replace("  ", " ");
+		      final String z=s.replace('\n', ' ').replace('\r', ' ').replace("  ", " ");
 		      
-		      String[] dati = z.split(" ");
+		      final String[] dati = z.split(" ");
 		      return dati;
 		    }
 		    catch(IOException e) { 

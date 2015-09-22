@@ -13,56 +13,55 @@ import javax.swing.JPanel;
 /**
  * 
  * 
- * Classe istanziabile del frame da utilizzare, preferibilmente non più d'uno per istanza del programma.
+ * Classe istanziabile del frame da utilizzare, preferibilmente non più d'uno
+ * per istanza del programma.
  * 
  * @author Martino De Simoni
  */
 
 @SuppressWarnings("unused")
 public class MainFrame extends MyFrame {
-	
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 
-	
-	public MainFrame(final String title, BufferedImage icon){
-		
-		
-		
-		super(title,icon);
+	public MainFrame(final String title, final BufferedImage icon) {
+
+		super(title, icon);
 
 		this.setMainPanel(new JPanel(new BorderLayout()) {
-		    /**
+			/**
 			 * 
 			 */
 			private static final long serialVersionUID = 1L;
 
-			@Override public void paintComponent(Graphics g) {
-		        g.drawImage(Utility.sfondoInCaricamento, 0, 0, null);
-		    }
-		},true);
-		
+			@Override
+			public void paintComponent(final Graphics g) {
+				g.drawImage(Utility.SFONDO_IN_CARICAMENTO, 0, 0, null);
+			}
+		}, true);
+
 		/*
 		 * Stralcio di codice preso online
-		 * 
 		 */
-		
+
 		this.addWindowListener(new WindowAdapter() {
-			
-			public void windowClosing(WindowEvent we)
-			{ 
-			 String ObjButtons[] = {Utility.close,Utility.cancel};
-			 int PromptResult = JOptionPane.showOptionDialog(null,Utility.messageForExit,Utility.title,JOptionPane.DEFAULT_OPTION,
-					 										JOptionPane.WARNING_MESSAGE,null,ObjButtons,ObjButtons[1]);
-			  if(PromptResult==JOptionPane.YES_OPTION)
-			  {
-			    
-				  System.exit(0);
-			  }
+
+			public void windowClosing(final WindowEvent we) {
+				final String objButtons[] = { Utility.CLOSE, Utility.CANCEL };
+				final int promptResult = JOptionPane.showOptionDialog(null,
+						Utility.MESSAGE_FOR_EXIT, Utility.TITLE,
+						JOptionPane.DEFAULT_OPTION,
+						JOptionPane.WARNING_MESSAGE, null, objButtons,
+						objButtons[1]);
+				if (promptResult == JOptionPane.YES_OPTION) {
+
+					System.exit(0);
+				}
 			}
-			});
+		});
 	}
-	
+
 }

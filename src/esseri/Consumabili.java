@@ -1,26 +1,22 @@
-/**
- * 
- */
 package esseri;
 
-import javax.swing.JPanel;
-
-import controller.InsertionPanelController;
-
 /**
- * @author Andrea //DOBBIAMO VEDERE ASSIEME PERCHé LE CONSUMABILI NON HANNO VITA
+ * @author Andrea 
+ * 
+ * 
+ * Consumabili è una classe astratta che contiene i metodi usabili nelle classi che la estendono 
+ * (esempio CiliegieEsplosive)
  *
  */ //classe astratta che implementa i metodi delle piante consumabili del programma 
 public abstract class Consumabili extends Pianta implements IConsumabili {
 
+	boolean hoattaccato = false ;
 	
-	public boolean attaccato = false;
-	protected TipoTerreno terra;
-	
-	public Consumabili(Posizione2D posizione, InsertionPanelController<Azione, ? extends JPanel> controller, final String imgName){		
-		super(posizione,controller, imgName);
+	public Consumabili(final String path, final Double _life, final Double _danno, 
+			final Integer _tempo_richiesto, final TipoTerreno _terreno){
+			
+		super( path,  _life,  _danno, 
+				 _tempo_richiesto,  _terreno);
 		life = 1;
 	}	
-
-	
 }

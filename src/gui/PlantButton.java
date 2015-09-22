@@ -19,22 +19,22 @@ public class PlantButton extends JButton{
 	
 	private static final long serialVersionUID = 1L;
 	
-	private String ID;
+	private final String id;
 	
-	public PlantButton( Icon _img, Integer _price, String _ID){
+	public PlantButton( final Icon img, final Integer price, final String id){
 		
 		
-		this.setIcon( (Icon) _img);
+		this.setIcon( (Icon) img);
 		this.setVerticalAlignment(SwingConstants.BOTTOM);
 		this.setBackground(Color.orange);
-		this.setText( _price.toString() );
+		this.setText( price.toString() );
 
-		this.ID = _ID;
+		this.id = id;
 
 		}
 	
 	public String getID(){
-		return ID;
+		return id;
 	}
 	
 }

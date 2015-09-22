@@ -1,6 +1,7 @@
-package fileManager;
+package file_manager;
 
 import java.util.HashMap;
+import java.util.Map;
 
 /*
  * 
@@ -65,20 +66,20 @@ import java.util.HashMap;
  * grammatica di Chomsky contestuale, sia per indebolimento del codice. 
  */
 
-public class LevelReader extends FileManager {
+public class LevelReaderImpl extends AbstractFileManager implements LevelReader{
 
-	protected final static String inizioLivello = "Inizio_Livello"; //Ricordo che se il pattern un token->una parola è più facile da programmare
-	protected final static String fineLivello = "Fine_Livello";
-	protected final static String nomeLivello = "Livello:";
-	protected final static String ricompensaInDenaro = "Soldi:";
-	protected final static String inizioElencoZombie = "Elenco_Zombie";
-	protected final static String fineElencoZombie = "Fine_Elenco";
+	protected final static String INIZIO_LIVELLO = "Inizio_Livello"; //Ricordo che se il pattern un token->una parola è più facile da programmare
+	protected final static String FINE_LIVELLO = "Fine_Livello";
+	protected final static String NOME_LIVELLO = "Livello:";
+	protected final static String RICOMPENSA_IN_DENARO = "Soldi:";
+	protected final static String INIZIO_ELENCO_ZOMBIE = "Elenco_Zombie";
+	protected final static String FINE_ELENCO_ZOMBIE = "Fine_Elenco";
 	
 	/**
 	 * 
 	 * @param filePath Percorso del file
 	 */
-	public LevelReader(final String filePath){
+	public LevelReaderImpl(final String filePath){
 	
 		super(filePath);
 
@@ -88,26 +89,26 @@ public class LevelReader extends FileManager {
 	 * @return La descrizione di ogni livello, presa dal file associata al LevelReader.
 	 */
 	
-	public HashMap<String,Livello> leggiDatiLivelli(){
+	public Map<String,Livello> leggiDatiLivelli(){
 		
-		String[] dati = fileToStringArray();
+		final String[] dati = fileToStringArray();
 
 		int contatore=0;
-		HashMap<String, Livello> livelli = new HashMap<>();
+		final Map<String, Livello> livelli = new HashMap<>();
 		      
 		while(contatore<dati.length-1){ //Lettura di tutti i livelli fino alla fine del file.
 		    	  
-		    	  Livello l = new Livello();
+		    	  final Livello l = new Livello();
 
-		    	  while(!dati[contatore].matches(fineLivello)){ //Lettura di un singolo livello
+		    	  while(!dati[contatore].matches(FINE_LIVELLO)){ //Lettura di un singolo livello
 		    		  
 		    		  switch(dati[contatore]){
-		    		  	case nomeLivello:
+		    		  	case NOME_LIVELLO:
 		    		  		l.nome=dati[contatore+1]; contatore++;  break;
 		    		  	
-		    		  	case inizioElencoZombie: 
+		    		  	case INIZIO_ELENCO_ZOMBIE: 
 		    		  		contatore++; //cominciano gli zombie. Forma aspettata: tempo_in_ms nomeZombie lane
-		    		  		while(!dati[contatore].matches(fineElencoZombie) ) { 
+		    		  		while(!dati[contatore].matches(FINE_ELENCO_ZOMBIE) ) { 
 		    		  			l.zombie.add(new EntrataZombie(Integer.parseInt(dati[contatore])
 		    		  					,dati[contatore+1],
 		    		  					Integer.parseInt(dati[contatore+2]) ) );
@@ -116,12 +117,12 @@ public class LevelReader extends FileManager {
 		    		  		contatore++; //il while finisce quando dati[contatore]==fineElenco, si passa alla prossima parola
 		    		  		break;
 		    		  	
-		    		  	case ricompensaInDenaro:
+		    		  	case RICOMPENSA_IN_DENARO:
 		    		  	
-		    		  		l.ricompensa_in_denaro=new Integer(Integer.parseInt(dati[contatore+1])); contatore++; break;
+		    		  		l.ricompensaInDenaro=Integer.valueOf((Integer.parseInt(dati[contatore+1]))); contatore++; break;
 		    		  		 
 		    		  		
-		    		  	case inizioLivello:
+		    		  	case INIZIO_LIVELLO:
 		    		  		contatore++;break; //Non mi viene in mente nessun utilizzo, fineUtente basta e avanza, addirittura si potrebbe lasciare semplicemente il nome come parola di blank fra un utente e l'altro. Comunque, ho visto questo genere di grammatiche spesso e seguo la regola.
 		    		  
 		    		  	default: {  contatore++; break;} // Per le parole "imprevedibili" (livello_bonus, ZombieConGiornale..)
@@ -129,7 +130,7 @@ public class LevelReader extends FileManager {
 		    		
 		    	  }
 		    	  contatore++; // sono su fineUtente, passo avanti
-		    	  l.numero_zombie = new Integer( l.zombie.size() );
+		    	  l.numeroZombie = Integer.valueOf( l.zombie.size() );
 		    	  l.zombie.sort( (z1,z2)->z1.tempoInMs-z2.tempoInMs);
 		    	  livelli.put(l.nome,l);
 		      }
@@ -138,12 +139,6 @@ public class LevelReader extends FileManager {
 		    
 			}
 		
-	public static void main(String[] args){
-		
-
-		
-	}
-	
 	
 		
 	}

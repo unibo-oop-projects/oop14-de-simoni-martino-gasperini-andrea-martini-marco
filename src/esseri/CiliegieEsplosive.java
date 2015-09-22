@@ -5,7 +5,7 @@ package esseri;
 
 import javax.swing.JPanel;
 
-import controller.InsertionPanelController;
+import controller.AbstractInsertionPanelController;
 
 /**
  * @author Andrea
@@ -14,7 +14,7 @@ import controller.InsertionPanelController;
 public class CiliegieEsplosive extends Consumabili {
 
 		
-	public CiliegieEsplosive(Posizione2D posizione, InsertionPanelController<Azione, ? extends JPanel> controller){
+	public CiliegieEsplosive(Posizione2D posizione, AbstractInsertionPanelController<Azione, ? extends JPanel> controller){
 		 
 		 super(posizione,controller, "ciliegie_esplosive.jpg");
 		 danno = Utility.PIANTA_DANNO_ALTO;
@@ -24,7 +24,7 @@ public class CiliegieEsplosive extends Consumabili {
 	}
 	
 	
-	public void faiRobe(int tempo_trascorso,InsertionPanelController<Azione, ? extends JPanel > controller){
+	public void faiRobe(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller){
 		
 		if(canAct(tempo_trascorso)){
 			if(!attaccato){

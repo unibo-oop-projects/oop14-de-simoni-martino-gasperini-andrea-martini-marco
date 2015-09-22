@@ -1,14 +1,17 @@
 package controller;
 
-import fileManager.Giocatore;
-import fileManager.NessunGiocatore;
-import fileManager.UserDataManager;
+import file_manager.Giocatore;
+import file_manager.NessunGiocatore;
+import file_manager.UserDataManager;
+import file_manager.UserDataManagerImpl;
 import gui.MainFrame;
 import gui.PlantButton;
 import gui.Utility;
 
 import java.awt.EventQueue;
-import java.util.Vector;
+import java.util.List;
+
+import javax.swing.JPanel;
 
 
 /**
@@ -25,7 +28,7 @@ import java.util.Vector;
 
 
 
-public class FrameController extends MasterPanelController implements Runnable {
+public class FrameController extends AbstractMasterPanelController implements Runnable {
 
 	//Stringhe-ID che il frameController passa ai PanelController per riconoscerli. Non devono essere nè visualizzate nè tradotte. A dir la verità conta solo l'indirizzo, non il valore. Scelta a mio giudizio migliore delle enum.
 	
@@ -38,7 +41,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 	
 	//Oggetti per operare su file
 	
-	private Giocatore g = NessunGiocatore.nessunGiocatore; //può cambiare a seconda della scelta utente. Importante non mettere questo campo a final
+	private Giocatore g = NessunGiocatore.NESSUN_GIOCATORE; //può cambiare a seconda della scelta utente. Importante non mettere questo campo a final
 	private final UserDataManager dataManager;
 	
 	/**
@@ -47,8 +50,8 @@ public class FrameController extends MasterPanelController implements Runnable {
 	
 	public FrameController(){
 		
-		frame = new MainFrame(gui.Utility.title,Utility.logo );
-		dataManager = new UserDataManager( controller.Utility.FILE_DATI_UTENTE ); //deve davvero stare qui?
+		frame = new MainFrame(Utility.TITLE,Utility.LOGO );
+		dataManager = new UserDataManagerImpl( controller.Utility.FILE_DATI_UTENTE ); //deve davvero stare qui?
 
 	}
 	/**
@@ -68,7 +71,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 	
 	public void plantsVsZombies() {
 		
-		UserChoiceController userChoice = new UserChoiceController( dataManager , frame, userChoiceMessage,this);
+		final PanelController<? extends JPanel> userChoice = new UserChoiceController( dataManager , frame, userChoiceMessage,this);
 		slaves.put(userChoiceMessage,userChoice);
 		
 		frame.setMainPanel(slaves.get(userChoiceMessage).getControlledPanel(), true);
@@ -92,7 +95,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 	 *  		 	argomenti utili all'esecuzione.
 	 */
 	@Override
-	public void notifyMaster(String msg, Object args) {
+	public void notifyMaster(final String msg, final Object args) {
 		
 		if (msg==menuMessage){ //Siamo nel menù
 			
@@ -104,18 +107,18 @@ public class FrameController extends MasterPanelController implements Runnable {
 				frame.removeAll();
 				this.frame.setVisible(false);
 				frame.dispose();
-				//ricomincia da capo - easy expensive way -
+				//ricomincia da capo - easy but expensive way -
 				new FrameController().plantsVsZombies(); 
 				
 			}
 				
-			else if ( (String) args == optionsMessage) {} //Opzioni non implementate
+			else if ( (String) args == optionsMessage) {} //TODO Opzioni non implementate
 			
 			else if ( (String) args == plantChoiceMessage) {
 				
 				slaves.get(msg).slaveHasTerminated();
 				
-				PlantChoiceController p = new PlantChoiceController(plantChoiceMessage, trueGameMessage, g, this, frame.getSize());
+				final PlantChoiceController p = new PlantChoiceController(plantChoiceMessage, trueGameMessage, g, this, frame.getSize());
 				frame.setMainPanel(p.controlledPanel, true);
 				
 				slaves.put((String) args, p);
@@ -141,7 +144,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 			g = (Giocatore) args;
 			
 			
-			MenuController menu = new MenuController( g, menuMessage,plantChoiceMessage, optionsMessage,userChoiceMessage,exitMessage,this);
+			final MenuController menu = new MenuController( g, menuMessage,plantChoiceMessage, optionsMessage,userChoiceMessage,exitMessage,this);
 			slaves.put(menuMessage, menu);
 			frame.setMainPanel( slaves.get(menuMessage).getControlledPanel(), true);
 			slaves.get(menuMessage).run();
@@ -152,7 +155,7 @@ public class FrameController extends MasterPanelController implements Runnable {
 			slaves.remove(msg);
 			
 			@SuppressWarnings("unchecked")
-			GameController game = new GameController( controller.Utility.FILE_LIVELLI, (Vector<PlantButton>) args, this, g, trueGameMessage );
+			final GameController game = new GameController( controller.Utility.FILE_LIVELLI, (List<PlantButton>) args, this, g, trueGameMessage );
 			slaves.put(trueGameMessage, game);
 			frame.setMainPanel( slaves.get(trueGameMessage).getControlledPanel(), true);
 			slaves.get(trueGameMessage).run();	
@@ -170,10 +173,11 @@ public class FrameController extends MasterPanelController implements Runnable {
 			slaves.get(msg).slaveHasTerminated();
 		//	slaves.remove(msg);
 			//L'argomento è true solo se si ha vinto
-			if((boolean) args) 
-				System.out.println(Utility.victory); //Messaggio di vittoria, versione povera. Andrebbe una form.
-			else
-				System.out.println(Utility.defeat);
+			if((boolean) args) {
+				System.out.println(Utility.VICTORY); //Messaggio di vittoria, versione povera. Andrebbe una form.
+			}else{
+				System.out.println(Utility.DEFEAT);
+			}
 			//Si passa al menù
 			frame.setMainPanel( slaves.get(menuMessage).getControlledPanel(),true);
 			slaves.get(menuMessage).run();
@@ -182,14 +186,14 @@ public class FrameController extends MasterPanelController implements Runnable {
 	}
 
 	
-	//	 Per ora, il frame non ha bisogno di comunicare nulla.
+	//	 Per ora, il frame non ha bisogno di ricevere comunicazioni.
 
 	@Override
-	public void notifyController(String msg) {
+	public void notifyController(final String msg) {
 		
 	}
 
-	public static void main(String args[]){
+	public static void main(final String args[]){
 		
 		 EventQueue.invokeLater(new Runnable(){
 		     public void run(){

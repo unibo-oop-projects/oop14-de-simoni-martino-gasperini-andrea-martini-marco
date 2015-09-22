@@ -1,4 +1,4 @@
-package fileManager;
+package file_manager;
 
 
 import java.io.FileWriter;
@@ -70,20 +70,20 @@ import java.util.HashSet;
 
 //TODO nella classe non vengono lanciate eccezioni
 
-public class UserDataManager extends FileManager{
+public class UserDataManagerImpl extends AbstractFileManager implements UserDataManager{
 	
-	private final static String inizioUtente = "Inizio_dati_utente"; //inizioUtente e fineUtente sono buoni per passare da un utente all'altro, in caso nel futuro ci sia bisogno
-	private final static String fineUtente = "Fine_dati_utente";     
-	private final static String nomeUtente = "Nome:"; 
-	private final static String livelloUtente = "Livello:"; 
-	private final static String pianteUtente = "Piante_sbloccate:"; 
-	private final static String finePiante = "fine_piante";
-	private final static String soldiUtente = "Soldi:"; 
+	private final static String INIZIO_UTENTE = "Inizio_dati_utente"; //inizioUtente e fineUtente sono buoni per passare da un utente all'altro, in caso nel futuro ci sia bisogno
+	private final static String FINE_UTENTE = "Fine_dati_utente";     
+	private final static String NOME_UTENTE = "Nome:"; 
+	private final static String LIVELLO_UTENTE = "Livello:"; 
+	private final static String PIANTE_UTENTE = "Piante_sbloccate:"; 
+	private final static String FINE_PIANTE = "fine_piante";
+	private final static String SOLDI_UTENTE = "Soldi:"; 
 	//Blank da restituire da getter. Qui si possono anche non usare
-	public static char blank1 = ' ';
-	public static char blank2 = '\n'; 
+	public final static char BLANK1 = ' ';
+	public final static char BLANK2 = '\n'; 
 	
-	public UserDataManager(final String filePath){
+	public UserDataManagerImpl(final String filePath){
 			
 			super(filePath);
 		
@@ -99,22 +99,22 @@ public class UserDataManager extends FileManager{
 		FileWriter fw = null;
 		try {
 			fw = new FileWriter(file, true);
-			fw.append(inizioUtente);
+			fw.append(INIZIO_UTENTE);
 			fw.append("\n");
-			fw.append(nomeUtente+" "+ nameToToken(g.nome) );
+			fw.append(NOME_UTENTE+" "+ nameToToken(g.nome) );
 			fw.append("\n");
-			fw.append(livelloUtente+" "+g.livello);
+			fw.append(LIVELLO_UTENTE+" "+g.livello);
 			fw.append("\n");
-			fw.append(pianteUtente+" ");
+			fw.append(PIANTE_UTENTE+" ");
 			
 			String[] daScrivere = g.pianteSbloccate.toArray(new String[0]);
 			for(String s: daScrivere) { fw.append(s); fw.append(" ");}
 	
-			fw.append(finePiante);
+			fw.append(FINE_PIANTE);
 			fw.append("\n");
-			fw.append(soldiUtente+" "+g.soldi);
+			fw.append(SOLDI_UTENTE+" "+g.soldi);
 			fw.append("\n");
-			fw.append(fineUtente);
+			fw.append(FINE_UTENTE);
 			fw.append("\n");
 			
 		} catch (IOException e) {
@@ -147,29 +147,29 @@ public class UserDataManager extends FileManager{
 	    	  
 	    	  Giocatore g = new Giocatore("");
 
-	    	  while(!dati[contatore].matches(fineUtente)){ //Lettura di un singolo utente
+	    	  while(!dati[contatore].matches(FINE_UTENTE)){ //Lettura di un singolo utente
 	    		  
 	    		  switch(dati[contatore]){
-	    		  	case nomeUtente:
+	    		  	case NOME_UTENTE:
 	    		  		g.nome=dati[contatore+1]; contatore++;  break;
 	    		  	
-	    		  	case livelloUtente: 
+	    		  	case LIVELLO_UTENTE: 
 	    		  		g.livello=dati[contatore+1]; contatore++; break;
 	    		  	
-	    		  	case pianteUtente: 
+	    		  	case PIANTE_UTENTE: 
 	    		  		contatore++; //cominciano le piante
-	    		  		while(!dati[contatore].matches(finePiante) ) { 
+	    		  		while(!dati[contatore].matches(FINE_PIANTE) ) { 
 	    		  			g.pianteSbloccate.add(dati[contatore]);
 	    		  			contatore++;
 	    		  		} 
 	    		  		contatore++; //il while finisce quando dati[contatore]==finePiante, si passa alla prossima parola
 	    		  		break;
 	    		  	
-	    		  	case soldiUtente:
+	    		  	case SOLDI_UTENTE:
 	    		  		g.soldi=Integer.parseInt(dati[contatore+1]); contatore++; break;
 	    		  		 
 	    		  		
-	    		  	case inizioUtente:
+	    		  	case INIZIO_UTENTE:
 	    		  		contatore++;break; //Non mi viene in mente nessun utilizzo, fineUtente basta e avanza, addirittura si potrebbe lasciare semplicemente il nome come parola di blank fra un utente e l'altro. Comunque, ho visto questo genere di grammatiche spesso e seguo la regola.
 	    		  
 	    		  	default: {  contatore++; break;} //Per le parole "imprevedibili" (Luca, 50, Girasole..)
@@ -259,7 +259,7 @@ public class UserDataManager extends FileManager{
 
 		
 		HashSet<Giocatore> giocatori = this.leggiDatiGiocatori();
-		Giocatore daRitornare = NessunGiocatore.nessunGiocatore;
+		Giocatore daRitornare = NessunGiocatore.NESSUN_GIOCATORE;
 		
 		for(Giocatore g:giocatori){
 			
@@ -289,8 +289,8 @@ public class UserDataManager extends FileManager{
 	public char[] getBlanks(){
 		
 		char[] blanks = new char[2];
-		blanks[1] = blank1;
-		blanks[2] = blank2;
+		blanks[1] = BLANK1;
+		blanks[2] = BLANK2;
 		
 		return blanks;
 		

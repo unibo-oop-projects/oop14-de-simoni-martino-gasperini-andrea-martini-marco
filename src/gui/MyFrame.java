@@ -45,9 +45,9 @@ public abstract class MyFrame extends JFrame {
 		final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 		final int sw = (int) screen.getWidth();
 		final int sh = (int) screen.getHeight();
-		setSize(sw / Utility.orizontalRazioWhenNotFullScreen , sh / Utility.verticalRazioWhenNotFullScreen);
+		setSize(sw / Utility.ORIZONTAL_RAZIO_WHEN_NOT_FULLSCREEN , sh / Utility.VERTICAL_RAZIO_WHEN_NOT_FULLSCREEN);
 		setMinimumSize( new Dimension(
-				sw / Utility.orizontalRazioWhenNotFullScreen , sh / Utility.verticalRazioWhenNotFullScreen));
+				sw / Utility.ORIZONTAL_RAZIO_WHEN_NOT_FULLSCREEN , sh / Utility.VERTICAL_RAZIO_WHEN_NOT_FULLSCREEN));
 		if(Utility.FULLSCREEN) 
 			this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
 			

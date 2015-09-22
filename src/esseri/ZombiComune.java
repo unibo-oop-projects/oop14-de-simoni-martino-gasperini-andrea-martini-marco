@@ -3,7 +3,7 @@ package esseri;
 
 import javax.swing.JPanel;
 
-import controller.InsertionPanelController;
+import controller.AbstractInsertionPanelController;
 
 /**
  * 
@@ -23,7 +23,7 @@ public class ZombiComune extends Zombi {
 
 
 
-	public void faiRobe(int tempo_trascorso,InsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D posizione) {
+	public void faiRobe(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D posizione) {
 			
 		if(canAct(tempo_trascorso)){
 		

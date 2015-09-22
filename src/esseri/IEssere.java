@@ -7,7 +7,7 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.JPanel;
 
-import controller.InsertionPanelController;
+import controller.AbstractInsertionPanelController;
 
 /**
  * Interfaccia dell'astratta Essere
@@ -17,8 +17,6 @@ import controller.InsertionPanelController;
  */
 public interface IEssere {
 	
-	//public double getLife();       //sarebbe meglio boolean isDead();  
-
 	public BufferedImage getImg();
 	public TipoEssere getTipoEssere();
 	public TipoTerreno getTerreno();
@@ -28,7 +26,7 @@ public interface IEssere {
 	public int getTempoTrascorso();
 	public boolean isDead();
 	
-	public void faiRobe(int tempo_trascorso,InsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D pos);
+	public void faiRobe(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D pos);
 
 }
 

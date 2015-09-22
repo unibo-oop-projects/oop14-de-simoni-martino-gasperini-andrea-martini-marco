@@ -10,7 +10,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import controller.PanelController;
-import fileManager.Giocatore;
+import file_manager.Giocatore;
 
 /**
  * 
@@ -36,9 +36,9 @@ public class MenuPanel extends JPanel {
 	private final BufferedImage background;
 	//Bottoni
 	private final JButton campaign;
-	private final JButton options = new JButton (Utility.options);
-	private final JButton backToUserChoice = new JButton (Utility.backToUserChoice);
-	private final JButton exit = new JButton (Utility.saveAndExit);
+	private final JButton options = new JButton (Utility.OPTIONS);
+	private final JButton backToUserChoice = new JButton (Utility.BACK_TO_USER_CHOICE);
+	private final JButton exit = new JButton (Utility.SAVE_AND_EXIT);
 	private JLabel dati = new JLabel(); //NON deve essere final, i dati cambiano nel tempo
 	//Stringhe per notificare il controller
 	private final String gameMessage;
@@ -86,7 +86,7 @@ public class MenuPanel extends JPanel {
 		//Inizializzazione bottoni
 		
 		
-		campaign = new JButton (Utility.playCampaign+" Livello "+this.g.livello);
+		campaign = new JButton (Utility.PLAY_CAMPAIGN+" Livello "+this.g.livello);
 		
 		buttonsPanel.add(campaign);
 		buttonsPanel.add(options);
@@ -111,8 +111,8 @@ public class MenuPanel extends JPanel {
 			   this.controller.notifyController( exitMessage );
 		});
 		
-		dati = new JLabel(Utility.name + ": " + g.nome + "  " 
-				  + Utility.money + ": " + g.soldi);
+		dati = new JLabel(Utility.NAME + ": " + g.nome + "  " 
+				  + Utility.MONEY + ": " + g.soldi);
 
 
 dati.setHorizontalAlignment(this.getWidth()/2);

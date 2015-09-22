@@ -6,7 +6,7 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.JPanel;
 
-import controller.InsertionPanelController;
+import controller.AbstractInsertionPanelController;
 
 
 public class NessunEssere implements IEssere {
@@ -55,7 +55,7 @@ public class NessunEssere implements IEssere {
 
 	@Override
 	public void faiRobe(int tempo_trascorso,
-			InsertionPanelController<Azione, ? extends JPanel> controller,
+			AbstractInsertionPanelController<Azione, ? extends JPanel> controller,
 			Posizione2D pos) {
 		
 	}

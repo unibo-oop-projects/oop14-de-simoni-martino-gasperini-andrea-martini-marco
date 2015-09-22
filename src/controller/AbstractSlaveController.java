@@ -7,12 +7,12 @@ package controller;
  * @author Martino De Simoni
  */
 
-public abstract class SlaveController implements ISlaveController{
+public abstract class AbstractSlaveController implements ISlaveController{
 
 	/**
 	 * Master del controller slave.
 	 */
-	protected MasterPanelController master;
+	protected AbstractMasterPanelController master;
 	/**
 	 * Stringa per identificarsi al master.
 	 */

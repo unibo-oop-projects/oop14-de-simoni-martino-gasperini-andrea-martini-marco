@@ -22,6 +22,6 @@ public interface ISlaveController extends IController, Runnable {
 	 * 		 
 	 */
 	
-	public void slaveHasTerminated(); //Lo slave in questione è l'oggetto su cui è richiamato il metodo.
+	 void slaveHasTerminated(); //Lo slave in questione è l'oggetto su cui è richiamato il metodo.
 	
 }

@@ -5,7 +5,7 @@ package esseri;
 
 import java.awt.image.BufferedImage;
 
-import controller.InsertionPanelController;
+import controller.AbstractInsertionPanelController;
 
 /**
  * @author Andrea
@@ -20,7 +20,7 @@ public class NoceGigante extends Noce {
 	public NoceGigante(){
 	}
 	
-	public void faiRobe(int tempo_trascorso,InsertionPanelController<Azione> controller){
+	public void faiRobe(int tempo_trascorso,AbstractInsertionPanelController<Azione> controller){
 		
 	}
 

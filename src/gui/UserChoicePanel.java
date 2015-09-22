@@ -7,7 +7,7 @@ import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.image.BufferedImage;
 import java.util.Arrays;
-import java.util.HashSet;
+import java.util.Set;
 
 import javax.swing.JButton;
 import javax.swing.JList;
@@ -15,7 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
-import controller.InsertionPanelController;
+import controller.AbstractInsertionPanelController;
 
 /**
  * 
@@ -41,16 +41,16 @@ public class UserChoicePanel extends JPanel{
 	//Campi
 	
 	//Nomi dei giocatori
-	private HashSet<String> choices; //funzionante ma da riconsiderare
+	private Set<String> choices; //funzionante ma da riconsiderare
 	//Gui
 	private final BufferedImage background;
 	private JList<String> list = null;
 	//Bottoni
-	private final JButton add = new JButton (Utility.addUser);
-	private final JButton remove = new JButton (Utility.removeUser);
-	private final JButton select = new JButton (Utility.selectUser);
+	private final JButton add = new JButton (Utility.ADD_USER);
+	private final JButton remove = new JButton (Utility.REMOVE_USER);
+	private final JButton select = new JButton (Utility.SELECT_USER);
 	//Controller
-	private final InsertionPanelController<String,UserChoicePanel> controller;
+	private final AbstractInsertionPanelController<String,UserChoicePanel> controller;
 	//Stringhe per notificare il controller
 	private final String selectedMessage;
 	private final String removeMessage;
@@ -66,7 +66,7 @@ public class UserChoicePanel extends JPanel{
 	
 	//Metodi private
 	 
-	 private String[] hashSetToOrdinatedArray( final HashSet<String> choices){
+	 private String[] setToOrdinatedArray( final Set<String> choices){
 	 String [] choicesStringArray = new String[choices.size()];
 		int i=0;
 		for (String s:choices) choicesStringArray[i++] = s;	
@@ -93,7 +93,7 @@ public class UserChoicePanel extends JPanel{
 	 // Nota personale: per le JList consultare http://www.java2s.com/Tutorial/Java/0240__Swing/DualListBoxSample.htm
 	 
 	//Metodi per l'I/O
-		public HashSet<String> getChoices() {
+		public Set<String> getChoices() {
 			return choices;
 		}
 
@@ -115,14 +115,14 @@ public class UserChoicePanel extends JPanel{
 			return list;
 		 }
 
-		 public void setChoices(HashSet<String> _choices) {
+		 public void setChoices(final Set<String> choices) {
 
-				this.choices = _choices;
+				this.choices = choices;
 				
 			}
 
 	//Costruttore
-	public UserChoicePanel (final BufferedImage _background, final HashSet<String> _choices, final InsertionPanelController<String,UserChoicePanel> _controller, 
+	public UserChoicePanel (final BufferedImage _background, final Set<String> _choices, final AbstractInsertionPanelController<String,UserChoicePanel> _controller, 
 			final String _selectedMessage, final String _removeMessage, final String _addMessage, final Dimension maxSize){
 	
 		//Inizializzazione campi
@@ -172,7 +172,7 @@ public class UserChoicePanel extends JPanel{
 	
 
 		//Inizializzazione del JList
-		list = new JList<String>( hashSetToOrdinatedArray(_choices) );
+		list = new JList<String>( setToOrdinatedArray(_choices) );
 		list.setLayoutOrientation(JList.VERTICAL);
 		
 		JScrollPane listScroller = new JScrollPane(list);
@@ -193,7 +193,7 @@ public class UserChoicePanel extends JPanel{
 
 	public void update(final Graphics g){
 		
-		list.setListData( hashSetToOrdinatedArray(this.choices) );
+		list.setListData( setToOrdinatedArray(this.choices) );
 		super.update(g);
 		
 	}

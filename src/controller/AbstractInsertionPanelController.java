@@ -2,6 +2,7 @@ package controller;
 
 
 import java.util.HashSet;
+import java.util.Set;
 
 import javax.swing.JPanel;
 
@@ -21,20 +22,20 @@ import javax.swing.JPanel;
  * L'inserimento può avvenire in un migliaio di modi (JList, Listener..) e non ha senso creare astratte o interfacce a parte.
  */
 
-public abstract class InsertionPanelController <X, Y extends JPanel> extends PanelController<Y>  {
+public abstract class AbstractInsertionPanelController <X, Y extends JPanel> extends PanelController<Y>  {
 	
 	/**
 	 * Insieme di oggetti inseriti.
 	 */
 	
-	protected HashSet<X> set = new HashSet<>();
+	protected Set<X> set = new HashSet<>();
 	
 	/**
 	 * Toglie un elemento. Consigliato l'override.
 	 * @param delendum Elemento da rimuovere
 	 */
 	
-	protected void delete(X delendum) {
+	protected void delete(final X delendum) {
 		
 		set.remove(delendum);
 	
@@ -45,7 +46,7 @@ public abstract class InsertionPanelController <X, Y extends JPanel> extends Pan
 	 * @param inserendum Elemento da rimuovere
 	 */
 	
-	public void insert(X inserendum) {
+	public void insert(final X inserendum) {
 		
 		set.add(inserendum);
 		

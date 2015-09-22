@@ -7,12 +7,12 @@ import java.awt.image.BufferedImage;
 /**
  *  @author Martino De Simoni
  */
-public class NessunImmagine extends BufferedImage {
+public final class NessunImmagine extends BufferedImage {
 
-	private static final NessunImmagine nessunImmagine = new NessunImmagine(); //pattern Singleton
+	private static final NessunImmagine NESSUN_IMMAGINE = new NessunImmagine(); //pattern Singleton
 	
 	public static NessunImmagine getInstance(){
-		return nessunImmagine;
+		return NESSUN_IMMAGINE;
 		
 	}
 	

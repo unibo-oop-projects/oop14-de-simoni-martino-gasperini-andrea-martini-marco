@@ -1,6 +1,6 @@
 package gameDesignToolkit;
 
-import fileManager.LevelReader;
+import file_manager.LevelReaderImpl;
 
 /**
  * 
@@ -18,7 +18,7 @@ import fileManager.LevelReader;
  * 
  */
 
-public class LevelManager extends LevelReader {
+public class LevelManager extends LevelReaderImpl {
 
 	public LevelManager(String fileName) {
 		super(fileName);
