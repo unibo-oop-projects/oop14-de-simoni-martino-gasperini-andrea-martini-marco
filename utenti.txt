@@ -1,6 +1,6 @@
 Inizio_dati_utente
 Nome: debug
 Livello: Livello_1
-Piante_sbloccate: Noce Noce Noce fine_piante
+Piante_sbloccate: Noce fine_piante
 Soldi: 0
 Fine_dati_utente

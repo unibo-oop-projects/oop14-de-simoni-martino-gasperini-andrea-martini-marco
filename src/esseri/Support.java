@@ -1,5 +1,6 @@
 package esseri;
 
+
 /**
  * @author Andrea
  * Support è un'astrata che contiene metodi per le piante di supporto.

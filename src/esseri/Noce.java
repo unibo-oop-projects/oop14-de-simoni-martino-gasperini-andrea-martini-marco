@@ -47,7 +47,4 @@ private static String img_filePath = "noce.jpe";
 	public boolean isDead() {
 		return this.life<=0;
 	}
-
-	
-	
 }
