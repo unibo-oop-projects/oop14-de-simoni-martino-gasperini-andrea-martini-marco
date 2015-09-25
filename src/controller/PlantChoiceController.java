@@ -67,9 +67,7 @@ public class PlantChoiceController extends PanelController<PlantChoicePanel>{
 			}
 			
 		}
-		bottoni.add( new PlantButton( new ImageIcon ( gui.Utility.LOGO),50,"cia"  ) );
-		bottoni.add( new PlantButton( new ImageIcon ( gui.Utility.LOGO),50,"cia"  ) );
-
+		
 		controlledPanel = new PlantChoicePanel(gameMessage, bottoni, gui.Utility.SFONDO, this, maxPlant, maxSize );
 		
 	}

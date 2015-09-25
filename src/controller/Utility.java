@@ -41,7 +41,7 @@ public final class Utility {
 	public final static String FILE_LIVELLI = System.getProperty("user.dir")
 			+ File.separatorChar + "livelli.txt";
 
-	public final static Integer TICK = Integer.valueOf(1000);
+	public final static Integer TICK = Integer.valueOf(100);
 	public final static Integer SOLI_A_INIZIO_LIVELLO = 40000;
 
 	private Utility() {

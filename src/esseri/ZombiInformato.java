@@ -1,19 +1,45 @@
 package esseri;
 
+import javax.swing.JPanel;
+
+import controller.AbstractInsertionPanelController;
+
+
+/*
+ * Lo zombi infomato è uno zombi inc cui inizialmente i danni li prende l'oggetto che porta con se
+ * quando la vita dell'oggetto è uguale a 0 lo zombi informato si arrabbia e 
+ * si muove molte piu velocente di prima. 
+ * 
+ * 
+ */
+
+/**
+ * 
+ * @author Marco Martini
+ *
+ */
+
+
 public class ZombiInformato extends Zombi {
 	
-	public ZombiInformato(Posizione2D posizione) {
-		super(posizione);
-		// TODO Auto-generated constructor stub
-	}
-
+	
+	private static String img_filePath = "zombi_informato.jpeg";
+	
 	private double lifeOggetto = 30.0;
 	
-	
-	@Override
-	public void prendiDanno(int danno) {
+ public ZombiInformato(){
 		
-		while(this.lifeOggetto !=0){
+		super(img_filePath,Utility.ZOMBIE_VITA_BASSA,Utility.ZOMBIE_DANNO_BASSO, Utility.ZOMBIE_TEMPO_BASSO, TipoTerreno.CORTILE);
+		
+	}
+
+ /*Override della funzione prendi danno perchè lo zombi infomato inizialmente il danno lo prende l'oggetto
+  * e solo quando la vita dell'oggetto è uguale a 0 il danno lo prende lo zombie.
+ */
+	@Override
+	public void prendiDanno(double danno) {
+		
+		if(this.lifeOggetto !=0){
 			
 		this.lifeOggetto -= danno;
 		
@@ -23,43 +49,35 @@ public class ZombiInformato extends Zombi {
 				
 	}
 
-
 	public double getLifeOggetto(){
 		
 		return this.lifeOggetto;
 	}
 
 
-	public void azione() {
+	public void inviaAzione(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller,Posizione2D posizione) {
 
 
-		while(this.lifeOggetto !=0){
+		if(this.canAct(tempo_trascorso)){
 			
-			super.movimento();
-			
+		if(this.lifeOggetto !=0){
+        Attacco azioneDaImmettere = new Attacco( TipoEssere.PIANTA, new Posizione2D(-1,0),this.danno,new Movimento(new Posizione2D(-1,0),posizione,this, NessunAzione.getInstance() ),posizione);
+		
+		
+		
+		controller.insert(azioneDaImmettere);
 		}
 		
-		super.zombieGetForward(0);
-		
-		movimento();
-		
+		if(this.lifeOggetto == 0){
+		  Attacco azioneDaImmettere = new Attacco( TipoEssere.PIANTA, new Posizione2D(-1,0),this.danno,new Movimento(new Posizione2D(-2,0),posizione,this, NessunAzione.getInstance() ),posizione);
+			
+			
+			
+			controller.insert(azioneDaImmettere);
+		  }
+		}		
 	}
 
-	/*
-	 * 
-	 * Override della funzione movimento della classe principale che mi serve perchè lo zombi 
-	 * informato quando perde l'oggetto si ferma per un momento e poi viaggia sparato piu veloce
-	 * degli altri zombi
-	 * 
-	 * 
-	 * 
-	 * @see esseri.iZombi#azione()
-	 */
-	@Override
-	public void movimento(){
-		
-	     this.posizione = this.posizione.setX(2);
-		
-	}
-			
+	
+
 }

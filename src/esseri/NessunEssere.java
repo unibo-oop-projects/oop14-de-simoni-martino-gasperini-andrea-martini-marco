@@ -54,7 +54,7 @@ public class NessunEssere implements IEssere {
 	}
 
 	@Override
-	public void faiRobe(int tempo_trascorso,
+	public void inviaAzione(int tempo_trascorso,
 			AbstractInsertionPanelController<Azione, ? extends JPanel> controller,
 			Posizione2D pos) {
 		

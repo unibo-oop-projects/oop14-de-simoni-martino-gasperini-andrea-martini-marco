@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import javax.swing.ImageIcon;
 import javax.swing.Timer;
 
 import esseri.Attacco;
@@ -84,7 +85,7 @@ public class GameController extends
 		livello = new LevelReaderImpl(filePathDatiLivelli).leggiDatiLivelli()
 				.get(_g.livello);
 
-		plantButtons =  _plantButtons;
+		plantButtons = _plantButtons;
 
 		master = _master;
 
@@ -93,7 +94,30 @@ public class GameController extends
 		this.panelID = _panelID;
 		final AbstractInsertionPanelController<Azione, ? extends GamePanel> c = this;
 
-		controlledPanel = new GamePanel(plantButtons, COLS, ROWS, c, shovel);
+		final List<BufferedImage> immaginiTerreno = new ArrayList<>();
+		for(int i=0;i<1;i++){
+			for(int j=0;j<COLS;j++){
+				zolle[i][j] = new Quadratino(TipoTerreno.ACQUA,
+						gui.Utility.ACQUA); // Solo il livello del cortile per
+											// adesso
+				zolle[i][j].setBeing(NessunEssere.getInstance());
+				immaginiTerreno.add(zolle[i][j].getImg());
+			}
+		}
+				
+				
+		for (int i = 1; i < ROWS; i++) {
+			for (int j = 0; j < COLS; j++) {
+				zolle[i][j] = new Quadratino(TipoTerreno.CORTILE,
+						gui.Utility.ERBA); // Solo il livello del cortile per
+											// adesso
+				zolle[i][j].setBeing(NessunEssere.getInstance());
+				immaginiTerreno.add(zolle[i][j].getImg());
+			}
+		}
+
+		controlledPanel = new GamePanel(plantButtons, COLS, ROWS, c, shovel,
+				immaginiTerreno);
 
 	}
 
@@ -114,42 +138,41 @@ public class GameController extends
 	// TODO devo ricollegare questo metodo a quello sotto
 	public void notifyController(final String msg) {
 
-		
-		
-		if (msg == shovel ) { //Click sulla pala
+		if (msg == shovel) { // Click sulla pala
 			actionType = shovel;
 
-
 		}
-		
+
 		boolean msgIsAPlantName = false;
 
 		for (final PlantButton p : this.plantButtons) {
-			if (	p.getID().compareTo((String) msg) == 0 ){
-				msgIsAPlantName=true;
-				
+			if (p.getID().compareTo((String) msg) == 0) {
+				msgIsAPlantName = true;
+
 			}
-			
+
 		}
-		
-		if(msgIsAPlantName){  //Click sul bottone
-						//é il nome di una pianta
-			
+
+		if (msgIsAPlantName) { // Click sul bottone
+			// é il nome di una pianta
+
 			actionType = creation;
-			for (final PlantButton p : this.plantButtons){
-				
-				if (p.getID().compareTo((String) msg) == 0){
+			for (final PlantButton p : this.plantButtons) {
+
+				if (p.getID().compareTo((String) msg) == 0) {
 					pianta = (String) msg;
 				}
-				
+
 			}
-		}
-		else { //Click sulla griglia 
-			//la stringa è una posizione. Mi aspetto le coordinate nella forma x + spazio + y
+		} else { // Click sulla griglia
+					// la stringa è una posizione. Mi aspetto le coordinate
+					// nella forma x + spazio + y
 			final String blank = " ";
 			final String[] coordinate = msg.split(blank);
-			final Posizione2D pos = new Posizione2D(Integer.parseInt(coordinate[0]),Integer.parseInt(coordinate[1]));
-			
+			final Posizione2D pos = new Posizione2D(
+					Integer.parseInt(coordinate[0]),
+					Integer.parseInt(coordinate[1]));
+
 			final int x = (int) pos.getX();
 			final int y = (int) pos.getY();
 			if (actionType == creation) {
@@ -182,10 +205,10 @@ public class GameController extends
 				if (zolle[y][x].getContainedBeing().getTipoEssere() == TipoEssere.PIANTA) {
 					eraseSquare(zolle[y][x]);
 				}
-			
-		}}
-	}
 
+			}
+		}
+	}
 
 	protected void esaurisciAttacco(Attacco attacco) {
 
@@ -218,7 +241,7 @@ public class GameController extends
 		final int x = (int) movimento.doveSpostarsi.getX();
 		final int y = (int) movimento.doveSpostarsi.getY();
 		final IEssere chiSiMuove = movimento.chiSiMuove;
-		
+
 		if (!(chiSiMuove instanceof Pallino)) {
 
 			if (areLegalCoordinates(x, y) && zolle[y][x].canContain(chiSiMuove)) {
@@ -274,7 +297,7 @@ public class GameController extends
 											// NessunEssere.getInstance() quando
 											// la classe pallino sarà a posto
 
-			} else{
+			} else {
 				esaudisciRichiesta(movimento.inCasoDiFallimento); // Il pallino
 																	// attacca
 																	// lo zombie
@@ -291,8 +314,11 @@ public class GameController extends
 		if (!(creazione.cosaCreare instanceof Pallino)) {
 			if (areLegalCoordinates(x, y) && zolle[y][x].isEmpty()) {
 
-				zolle[y][x].setBeing((IEssere) creazione.cosaCreare);
-
+				boolean creato = zolle[y][x]
+						.setBeing((IEssere) creazione.cosaCreare);
+				if (creato && creazione.cosaCreare instanceof Zombi) {
+					this.zombieRimasti++;
+				}
 			}
 			// ma se è un pallino o un consumabile attacca comunque
 			else if (areLegalCoordinates(x, y) && !zolle[y][x].isEmpty()
@@ -301,7 +327,7 @@ public class GameController extends
 				// Se non c'è spazio per il consumabile, questi comunque
 				// attacca, ma senza aspettare. Sarebbe tutto più logico con le
 				// animazioni
-				creazione.cosaCreare.faiRobe(
+				creazione.cosaCreare.inviaAzione(
 						creazione.cosaCreare.getTempoRichiesto(), this,
 						new Posizione2D(x, y));
 
@@ -336,7 +362,7 @@ public class GameController extends
 	protected void esaudisciRichiesta(final Azione azioneGenerica) {
 
 		if (azioneGenerica instanceof NessunAzione) {
-			 // non fare nulla
+			// non fare nulla
 		}
 
 		else if (azioneGenerica instanceof Attacco) {
@@ -370,15 +396,6 @@ public class GameController extends
 
 		this.controlledPanel.setVisible(true);
 
-		for (int i = 0; i < ROWS; i++) {
-			for (int j = 0; j < COLS; j++) {
-				zolle[i][j] = new Quadratino(TipoTerreno.CORTILE,
-						gui.Utility.ERBA); // Solo il livello del cortile per
-											// adesso
-				zolle[i][j].setBeing(NessunEssere.getInstance());
-
-			}
-		}
 		zombieRimasti = livello.numeroZombie;
 
 		timer = new Timer(Utility.TICK, this);
@@ -414,7 +431,7 @@ public class GameController extends
 
 	@Override
 	public void actionPerformed(ActionEvent arg0) {
-		
+
 		List<BufferedImage> immagini = new ArrayList<>(COLS * ROWS);
 
 		/*
@@ -426,19 +443,18 @@ public class GameController extends
 		 * Intanto: accolgo le richieste della GUI
 		 */
 
-
 		if (!vinto && !perso) {
 
 			final int startTurnTime = (int) System.currentTimeMillis();
 			boolean zombieNonAggiunto;
 			immagini = new ArrayList<>();
-			for (int y = 0; y < ROWS; y++){
+			for (int y = 0; y < ROWS; y++) {
 				for (int x = 0; x < COLS; x++) {
-					zolle[y][x].getContainedBeing().faiRobe(Utility.TICK, this,
+					zolle[y][x].getContainedBeing().inviaAzione(Utility.TICK, this,
 							new Posizione2D(x, y));
 				}
 			}
-				
+
 			do { // metti altri zombie se è il momento
 
 				if (!livello.zombie.isEmpty()
@@ -476,7 +492,6 @@ public class GameController extends
 
 			final int endTurnTime = (int) System.currentTimeMillis();
 			final int turnTime = endTurnTime - startTurnTime;
-
 
 			timeSinceStart += Utility.TICK;// C'abbiamo messo un tick,
 											// idealmente. Facciamo finta di

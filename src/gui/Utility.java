@@ -70,7 +70,7 @@ public final class Utility {
 	public static final BufferedImage PALA = initImg("pala.jpg");
 	public static final BufferedImage SOLE = initImg("sun.jpg");
 	public static final BufferedImage ERBA = initImg("grass.jpg");
-
+	public static final BufferedImage ACQUA = initImg("swimmingPool.jpe");
 	// Stringhe per i bottoni
 	public static final String ADD_USER = "Nuovo";
 	public static final String REMOVE_USER = "Rimuovi";

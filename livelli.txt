@@ -1,12 +1,17 @@
 Inizio_Livello
 Livello: Livello_1
 Elenco_Zombie
-4000 ZombiComune 1
 4000 ZombiComune 2
-4000 ZombiComune 3
 4000 ZombiComune 4
 4000 ZombiComune 5
-8000 ZombiComune 5
+4000 ZombiComune 3
+7000 ZombiPorta 2
+7000 DiscoZombi 3
+7000 ZombiSommozzatore 1
+7000 ZombiSecchione 2
+10000 ZombiRegbista 2
+10000 ZombiSegnaletico 3
+10000 ZombiInformato 4
 Fine_Elenco
 Soldi: 50
 Fine_Livello

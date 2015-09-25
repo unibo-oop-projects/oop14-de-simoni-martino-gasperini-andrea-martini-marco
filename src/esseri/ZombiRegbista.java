@@ -1,37 +1,47 @@
 package esseri;
 
+import javax.swing.JPanel;
+
+import controller.AbstractInsertionPanelController;
+
+/*
+ * Lo zombi regbista è lo zombi piu forte e resistente della nostra applicazione.
+ * 
+ */
+
+/**
+ * 
+ * @author Marco Martini
+ *
+ */
 
 
 public class ZombiRegbista extends Zombi {
 
 	
-	private int tempo_richiesto;
-	private double life;
+private static String img_filePath = "zombi_regbista.jpeg";
 	
-	
-	public ZombiRegbista(Posizione2D posizione){
+	public ZombiRegbista(){
 		
-		super(posizione);
-		this.life = Utility.PIANTA_DANNO_ALTO;
+		super(img_filePath,Utility.ZOMBIE_VITA_ALTA,Utility.ZOMBIE_DANNO_ALTA, Utility.ZOMBIE_TEMPO_ALTO, TipoTerreno.CORTILE);
 		
 	}
+
+
+
+	public void inviaAzione(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D posizione) {
+			
+		if(canAct(tempo_trascorso)){
 		
-	@Override
-    public void faiRobe(int tempo_trascorso, InsertionPanelController<Azione> controller) {
-		// TODO 
+			Attacco azioneDaImmettere = new Attacco( TipoEssere.PIANTA, new Posizione2D(-1,0),this.danno,new Movimento( new Posizione2D(-1,0), posizione,this, NessunAzione.getInstance() ),posizione);
+			
 		
-		if(this.canAct(tempo_trascorso)){
-			
-			Azione miaAzione = new Attacco(this.danno,Pianta);
-			miaAzione.setAltraAzione(new Posizione2D());
-			
-			//controller.insert(new Attacco(this.danno,Pianta,new Movimento(this.posizione,new Posizione2D(1,0))));
-			
-			
-			
-			//controller.inser(new Movimento(this.posizione,new Posizione2D(1,0)));
+			controller.insert( azioneDaImmettere );
 		}
-				
 	}
+
+
+
+
 	
 }

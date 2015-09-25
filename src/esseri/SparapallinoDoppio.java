@@ -3,32 +3,62 @@
  */
 package esseri;
 
-import java.awt.image.BufferedImage;
-
 import javax.swing.JPanel;
 
 import controller.AbstractInsertionPanelController;
 
 /**
- * @author Andrea
+ * @author Andrea Questa classe sostanzialmente svolge gli stessi compiti di
+ *         Sparapallino , solo che crea due pallini
  *
  */
-public class SparapallinoDoppio extends Sparapallino {
-	
-	private final String imgName = "spara_pallino_doppio.jpg";
-	
-	BufferedImage img = initImg( cartellaImmagini + imgName );
-	
-	private TipoTerreno terra=TipoTerreno.CORTILE;
-	
-	public SparapallinoDoppio(){
+public class SparapallinoDoppio extends Offensivo {
+
+	private static String img_filePath = "sparapallinodoppio.jpe";
+	boolean attaccato = false;
+
+	public SparapallinoDoppio() {
+
+		super(img_filePath, Utility.PIANTA_VITA_BASSA, 0.0,
+				Utility.PIANTA_TEMPO_BASSO, TipoTerreno.CORTILE);
 	}
-	
-	
-	public void faiRobe(int tempo_trascorso,final AbstractInsertionPanelController<Azione, ? extends JPanel> controller){
-		//TODO crea due pallini nello stesso punto, dovrebbe crearli con una certa distanza
-		super.faiRobe(tempo_trascorso, controller);
-		super.faiRobe(tempo_trascorso, controller);
+
+	public void inviaAzione(
+			int tempo_trascorso,
+			AbstractInsertionPanelController<Azione, ? extends JPanel> controller,
+			Posizione2D posizione) {
+
+		if (canAct(Utility.PIANTA_TEMPO_BASSO)) {
+
+			controller.insert(new Creazione(new Pallino(), NessunAzione
+					.getInstance(), new Posizione2D(1, 0)));
+			controller.insert(new Creazione(new Pallino(), NessunAzione
+					.getInstance(), new Posizione2D(1, 0)));
+
+		}
 	}
-	
+
+	@Override
+	public int getSoliRichiesti() {
+
+		return 200;
+	}
+
+	@Override
+	public TipoTerreno getTerreno() {
+
+		return TipoTerreno.CORTILE;
+	}
+
+	@Override
+	public void eseguireAllaMorte() {
+
+	}
+
+	@Override
+	public boolean isDead() {
+
+		return this.life <= 0;
+	}
+
 }

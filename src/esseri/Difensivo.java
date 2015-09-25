@@ -3,10 +3,10 @@ package esseri;
 /**
  * @author Andrea
  * 
- *         Difensivo è una classe astratta che contiene metodi
- *         usabili nelle classi che la estendono (es. Noce) ======= Difensivo Ã¨
- *         una classe astratta che contiene metodi usabili nelle classi che la
- *         estendono (es. Noce) >>>>>>> refs/remotes/default/master
+ *         Difensivo è una classe astratta che contiene metodi usabili nelle
+ *         classi che la estendono (es. Noce) ======= Difensivo Ã¨ una classe
+ *         astratta che contiene metodi usabili nelle classi che la estendono
+ *         (es. Noce) >>>>>>> refs/remotes/default/master
  *
  */
 // classe astratta difensivo che implementa i metodi delle piante difensive del

@@ -10,6 +10,7 @@ import java.io.File;
  * Astratta di ogni zombi
  * 
  * @author Martino De Simoni
+ * @author Marco Martini
  */
 
 

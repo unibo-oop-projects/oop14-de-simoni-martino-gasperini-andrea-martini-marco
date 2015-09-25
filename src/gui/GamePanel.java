@@ -39,19 +39,18 @@ import esseri.Posizione2D;
 @SuppressWarnings("unused")
 public class GamePanel extends JPanel {
 
-	/**
-	 * 
-	 */
+
 	private static final long serialVersionUID = 1L;
 	private final List<PlantButton> plantButtons;
-
+	
+	private final List<BufferedImage> immaginiDelTerreno;
+	
 	private final Integer COLS;
 	private final Integer ROWS;
 	private final JPanel griglia;
 	private final JPanel pannelloInAlto;
 	private final String shovelMessage;
 	private final AbstractInsertionPanelController<Azione, ? extends GamePanel> controller;
-	// private final Vector<BufferedImage> immaginiDelTerreno; //TODO
 	private final List<JLabel> immaginiInGriglia;
 	private final JLabel sunLabel;
 
@@ -78,10 +77,10 @@ public class GamePanel extends JPanel {
 			final JLabel immagineConSfondo;
 
 			if (!Utility.isAValidImage(immagineDaInserire)) {
-				immagineConSfondo = new JLabel(new ImageIcon(Utility.ERBA));
+				immagineConSfondo = new JLabel(new ImageIcon(immaginiDelTerreno.get(i)));
 			} else {
 				immagineConSfondo = new JLabel(new ImageIcon(
-						Utility.mergeImage(Utility.ERBA, immagineDaInserire)));
+						Utility.mergeImage(immaginiDelTerreno.get(i), immagineDaInserire)));
 			}
 
 			griglia.add(immagineConSfondo);
@@ -104,7 +103,7 @@ public class GamePanel extends JPanel {
 	 */
 	public void updatePiante(final List<BufferedImage> nuoveImmagini,
 			final Integer soli) {
-		// TODO la variabile soli non viene utilizzata ancora
+
 		sunLabel.setText(Integer.toString(soli));
 
 		colorGrid(nuoveImmagini, ROWS, COLS);
@@ -116,7 +115,8 @@ public class GamePanel extends JPanel {
 			final int cols,
 			final int rows,
 			final AbstractInsertionPanelController<Azione, ? extends GamePanel> _controller,
-			final String _shovelMessage) {
+			final String _shovelMessage,
+			final List<BufferedImage> _immaginiDelTerreno) {
 
 		shovelMessage = _shovelMessage;
 		controller = _controller;
@@ -124,6 +124,8 @@ public class GamePanel extends JPanel {
 		ROWS = rows;
 
 		plantButtons = _plantButtons;
+	
+		this.immaginiDelTerreno = _immaginiDelTerreno;
 		immaginiInGriglia = new ArrayList<>(ROWS * COLS);
 
 		this.setLayout(new GridLayout(2, 1));

@@ -1,30 +1,47 @@
+
 package esseri;
 
+import javax.swing.JPanel;
 
-public class ZombiSecchione extends Zombi implements iZombi {
+import controller.AbstractInsertionPanelController;
 
+/*
+ * Lo zombiSecchione ha la peculiarità di essere piu forte di uno zombi normale e piu resistente
+ * 
+ */
+
+/**
+ * 
+ * @author Marco Martini
+ *
+ */
+
+
+public class ZombiSecchione extends Zombi implements IZombi {
+
+	private static String img_filePath = "zombi_secchione.jpeg";
 	
-	private  double life;
-	private  double danno;
-	
-	
-	public ZombiSecchione(Posizione2D posizione){
+	public ZombiSecchione(){
 		
-		super(posizione);
-		this.danno = Utility.PIANTA_DANNO_ALTO;
-		this.life = Utility.PIANTA_VITA_ALTA;
+		super(img_filePath,Utility.ZOMBIE_VITA_MEDIA,Utility.ZOMBIE_DANNO_MEDIO, Utility.ZOMBIE_TEMPO_MEDIO, TipoTerreno.CORTILE);
+		
 	}
 
-	
-    public double getlife(){
-    	
-    	return this.life;
-    }
-    	
-	@Override
-	public void azione() {
-		// TODO Auto-generated method stub
+
+
+	public void inviaAzione(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D posizione) {
+			
+		if(canAct(tempo_trascorso)){
 		
+			Attacco azioneDaImmettere = new Attacco( TipoEssere.PIANTA, new Posizione2D(-1,0),this.danno,new Movimento( new Posizione2D(-1,0), posizione,this, NessunAzione.getInstance() ),posizione);
+			
+		
+			controller.insert( azioneDaImmettere );
+		}
 	}
+
+
+
+
 
 }

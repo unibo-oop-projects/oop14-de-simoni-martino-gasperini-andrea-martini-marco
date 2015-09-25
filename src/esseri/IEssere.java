@@ -26,7 +26,7 @@ public interface IEssere {
 	public int getTempoTrascorso();
 	public boolean isDead();
 	
-	public void faiRobe(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D pos);
+	public void inviaAzione(int tempo_trascorso,AbstractInsertionPanelController<Azione, ? extends JPanel > controller, Posizione2D pos);
 
 }
 
