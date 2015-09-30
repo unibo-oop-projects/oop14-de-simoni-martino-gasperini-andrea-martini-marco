@@ -39,10 +39,10 @@ private static String img_filePath = "zombi_disco.jpeg";
 		
 		if(this.inCampo == false){
 	
-			controller.insert(new Creazione( new ZombiBallerino() ,NessunAzione.getInstance(),new Posizione2D(posizione.getX()-1,posizione.getY()-1)));
-			controller.insert(new Creazione( new ZombiBallerino() ,NessunAzione.getInstance(),new Posizione2D(posizione.getX()-1,posizione.getY()+1)));
-			controller.insert(new Creazione( new ZombiBallerino() ,NessunAzione.getInstance(),new Posizione2D(posizione.getX(),posizione.getY()+2)));
 			controller.insert(new Creazione( new ZombiBallerino() ,NessunAzione.getInstance(),new Posizione2D(posizione.getX()-1,posizione.getY())));
+			controller.insert(new Creazione( new ZombiBallerino() ,NessunAzione.getInstance(),new Posizione2D(posizione.getX(),posizione.getY()-1)));
+			controller.insert(new Creazione( new ZombiBallerino() ,NessunAzione.getInstance(),new Posizione2D(posizione.getX(),posizione.getY()+1)));
+			controller.insert(new Creazione( new ZombiBallerino() ,NessunAzione.getInstance(),new Posizione2D(posizione.getX()+1,posizione.getY())));
 		
 			this.inCampo = true;
 			

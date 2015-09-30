@@ -1,6 +1,7 @@
 package esseri;
 
-import java.io.File;
+
+
 
 /**
  * @author Andrea Pianta è un essere come Pallino e Zombie ,è un'astratta che
@@ -14,19 +15,14 @@ public abstract class Pianta extends Essere implements IPianta {
 	public int costo; // costo della piante
 	private TipoTerreno terra;
 	boolean attaccato = false;
+	protected static final String cartellaImmaginiPiante = "imgPiante/" ; // infallibile
 
 	public TipoEssere tipo = TipoEssere.PIANTA;
-
-	protected static final String cartellaImmagini = System
-			.getProperty("user.dir")
-			+ File.separatorChar
-			+ "img"
-			+ File.separatorChar + "Piante" + File.separatorChar; // infallibile
 
 	public Pianta(final String path, final Double _life, final Double _danno,
 			final Integer _tempo_richiesto, final TipoTerreno _terreno) {
 
-		super(cartellaImmagini + path, TipoEssere.PIANTA, _life, _danno,
+		super( cartellaImmaginiPiante+path, TipoEssere.PIANTA, _life, _danno,
 				_tempo_richiesto, _terreno);
 
 	}

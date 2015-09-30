@@ -3,13 +3,9 @@
  */
 package esseri;
 
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 
-import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+
 
 
 /**
@@ -26,7 +22,6 @@ public abstract class Essere implements IEssere {
 	protected final Double danno;
 	protected final BufferedImage img;
 	protected final TipoTerreno terreno;
-	protected final static String cartellaImmaginiEsseri = System.getProperty("user.dir")+File.separatorChar+"img"+File.separatorChar; //infallibile 
 	
 	//Costruttori
 	
@@ -36,7 +31,8 @@ public abstract class Essere implements IEssere {
 		
 		nome = _nome;
 		terreno = _terreno;
-		img = initImg(path);
+		img = gui.Utility.initImg(path);
+
 		life = new Double ( _life.doubleValue());
 		danno = new Double (_danno.doubleValue());
 		tempo_richiesto = new Integer( _tempo_richiesto.intValue());
@@ -74,21 +70,5 @@ public abstract class Essere implements IEssere {
 	}
 
 	
-	/**
-	 * 
-	 * @param filePath Percorso del file da cui prendere l'immagine.
-	 * @return L'immagine.
-	 */
-	protected static BufferedImage initImg(String filePath){
-		
-		BufferedImage img = null;
-		try{
-			img = ImageIO.read(Files.newInputStream(Paths.get(filePath)));
-		} catch(IOException e){
-			System.out.println(e);
-		}
-		
-		return img;
-		}
 	
 }

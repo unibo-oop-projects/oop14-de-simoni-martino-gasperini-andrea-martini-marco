@@ -5,8 +5,6 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 
 import javax.imageio.ImageIO;
 
@@ -52,25 +50,20 @@ public final class Utility {
 	private Utility() {
 	};
 
-	private static final String CARTELLA_IMMAGINI = System
-			.getProperty("user.dir")
-			+ File.separatorChar
-			+ "img"
-			+ File.separatorChar; // infallibile
+	public static final String CARTELLA_IMMAGINI = 
+			 "img/";
 
 	public static final boolean FULLSCREEN = true;
 	public static final int VERTICAL_RAZIO_WHEN_NOT_FULLSCREEN = 2;
 	public static final int ORIZONTAL_RAZIO_WHEN_NOT_FULLSCREEN = 2;
-	// Scelta discutibile mettere le immagini qui, dato che verranno utilizzate
-	// dal controller. Nel progetto "Piante contro Zombie", è assolutamente
-	// meglio qui.
-	public static final BufferedImage LOGO = initImg("logo.jpg");
-	public static final BufferedImage SFONDO = initImg("sfondo.jpg");
-	public static final BufferedImage SFONDO_IN_CARICAMENTO = initImg("loading.jpg");
-	public static final BufferedImage PALA = initImg("pala.jpg");
-	public static final BufferedImage SOLE = initImg("sun.jpg");
-	public static final BufferedImage ERBA = initImg("grass.jpg");
-	public static final BufferedImage ACQUA = initImg("swimmingPool.jpe");
+
+	public static final BufferedImage LOGO = initImg(Utility.CARTELLA_IMMAGINI+"logo.jpg");
+	public static final BufferedImage SFONDO = initImg(Utility.CARTELLA_IMMAGINI +"sfondo.jpg");
+	public static final BufferedImage SFONDO_IN_CARICAMENTO = initImg(Utility.CARTELLA_IMMAGINI +"loading.jpg");
+	public static final BufferedImage PALA = initImg(Utility.CARTELLA_IMMAGINI +"pala.jpg");
+	public static final BufferedImage SOLE = initImg(Utility.CARTELLA_IMMAGINI +"sun.jpg");
+	public static final BufferedImage ERBA = initImg(Utility.CARTELLA_IMMAGINI +"grass.jpg");
+	public static final BufferedImage ACQUA = initImg(Utility.CARTELLA_IMMAGINI +"swimmingPool.jpe");
 	// Stringhe per i bottoni
 	public static final String ADD_USER = "Nuovo";
 	public static final String REMOVE_USER = "Rimuovi";
@@ -101,17 +94,20 @@ public final class Utility {
 	/**
 	 * 
 	 * @param fileName
-	 *            Percorso del file da cui prendere l'immagine.
+	 *            Percorso del file da cui prendere l'immagine. (barra iniziale
+	 *            già aggiunta)
 	 * @return L'immagine.
 	 */
-	private static BufferedImage initImg(String fileName) {
 
+	public static BufferedImage initImg(String fileName) {
 		BufferedImage img = null;
+
 		try {
-			img = ImageIO.read(Files.newInputStream(Paths.get(CARTELLA_IMMAGINI
-					+ fileName)));
+
+			img = ImageIO.read(Utility.class.getClassLoader()
+					.getResourceAsStream(  fileName ));
 		} catch (IOException e) {
-			System.out.println(e);
+			e.printStackTrace();
 		}
 
 		return img;
